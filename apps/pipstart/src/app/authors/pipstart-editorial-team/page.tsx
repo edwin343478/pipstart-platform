@@ -4,7 +4,7 @@ import { ReferencePageShell } from "../../../components/reference-page-shell";
 
 export default function PipStartEditorialTeamPage() {
   return (
-    <ReferencePageShell section="Authors">
+    <ReferencePageShell section="Authors" wide>
       <article>
         <p className={styles.eyebrow}>PipStart authors</p>
         <h1 className={styles.title}>{pipStartEditorialTeam.name}</h1>

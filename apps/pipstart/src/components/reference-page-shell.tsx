@@ -13,7 +13,8 @@ type ReferencePageShellProps = {
     | "FAQ"
     | "Legal"
     | "Start Here";
-  /** Wider reading column for the About, Contact and legal pages (text styles unchanged). */
+  /** Wider reading column with justified paragraphs for the About, Contact, FAQ, author and legal
+   * pages (text styles unchanged). */
   wide?: boolean;
 };
 

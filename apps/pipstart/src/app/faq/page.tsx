@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 export default function FaqPage() {
   return (
-    <ReferencePageShell section="FAQ">
+    <ReferencePageShell section="FAQ" wide>
       <JsonLd
         data={{
           "@context": "https://schema.org",

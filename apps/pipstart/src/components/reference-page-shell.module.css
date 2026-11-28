@@ -36,9 +36,14 @@
   padding: 2.5rem 3.5rem 3rem;
 }
 
-/* About, Contact and legal pages: a wider column; font, weight and spacing are unchanged. */
+/* About, Contact, FAQ, author and legal pages: a wider column (owner-sized, 28 November 2026)
+   with justified paragraphs; font, weight and spacing are unchanged. */
 .mainWide {
-  width: min(100%, 80rem);
+  width: min(100%, 65rem);
+}
+
+.mainWide p {
+  text-align: justify;
 }
 
 .footer {
