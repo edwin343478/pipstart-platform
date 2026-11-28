@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <ReferencePageShell section="Legal">
+    <ReferencePageShell section="Legal" wide>
       <article>
         <p className={styles.eyebrow}>Legal information</p>
         <h1 className={`${styles.title} ${styles.legalTitle}`}>

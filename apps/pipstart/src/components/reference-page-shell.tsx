@@ -13,11 +13,14 @@ type ReferencePageShellProps = {
     | "FAQ"
     | "Legal"
     | "Start Here";
+  /** Wider reading column for the About, Contact and legal pages (text styles unchanged). */
+  wide?: boolean;
 };
 
 export function ReferencePageShell({
   children,
   section,
+  wide = false,
 }: ReferencePageShellProps) {
   return (
     <div className={styles.page}>
@@ -27,7 +30,10 @@ export function ReferencePageShell({
         section={section}
       />
 
-      <main id="main-content" className={styles.main}>
+      <main
+        id="main-content"
+        className={wide ? `${styles.main} ${styles.mainWide}` : styles.main}
+      >
         {children}
       </main>
 

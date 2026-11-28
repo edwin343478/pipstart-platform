@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <ReferencePageShell section="About">
+    <ReferencePageShell section="About" wide>
       <article>
         <p className={styles.eyebrow}>About PipStart</p>
         <h1 className={styles.title}>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <ReferencePageShell section="Contact">
+    <ReferencePageShell section="Contact" wide>
       <article>
         <p className={styles.eyebrow}>Contact</p>
         <h1 className={styles.title}>How to contact PipStart</h1>
