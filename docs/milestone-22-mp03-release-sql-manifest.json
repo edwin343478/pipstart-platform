@@ -267,7 +267,7 @@
     },
     {
       "path": "apps/pipstart/scripts/test-smc-learning-path.sql",
-      "sha256": "d47545f905496fad8a4de355abab29c9773936b2a43e8ff16cc0aa1483042dc6"
+      "sha256": "449d96d8056aaee08d67774a272ca8e50121ad604344092d63fcedb5ac361c84"
     }
   ]
 }

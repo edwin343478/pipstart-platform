@@ -19,7 +19,7 @@ select pg_temp.sp_ok(not has_function_privilege(r,'pipstart_editorial_private.im
   from unnest(array['anon','authenticated','service_role'])r;
 
 -- The table itself: an smc row is accepted, an unknown path is refused.
-insert into auth.users(id,email) values('f3000000-0000-4000-8000-000000000001','smc-path@example.test');
+insert into auth.users(id) values('f3000000-0000-4000-8000-000000000001');
 insert into pipstart_editorial_private.items(id,family,learning_path,parent_id,created_by,latest_revision)
   values('smc-path-test','course','smc',null,'f3000000-0000-4000-8000-000000000001',0);
 select pg_temp.sp_ok(exists(select 1 from pipstart_editorial_private.items where id='smc-path-test' and learning_path='smc'),'smc course row stored');
