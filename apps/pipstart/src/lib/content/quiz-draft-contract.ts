@@ -36,7 +36,7 @@ export type QuizDraftInput =
 export type QuizDraftView = {
   canPrepareForPublication?: boolean;
   id: string;
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   parent: string;
   scope: "lesson" | "module" | "course";
   revision: number;
@@ -353,7 +353,7 @@ export function nextQuizPartId(prefix: string, used: readonly string[]) {
 export type QuizCreation = {
   kind: "create";
   id: string;
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   parent: string;
   fields: QuizDraftFields;
   questions: QuizDraftQuestion[];
@@ -385,7 +385,7 @@ export function parseQuizCreation(v: unknown): QuizCreation | null {
     !draftId(v.id) ||
     !draftId(v.parent) ||
     v.id === v.parent ||
-    !["forex", "crypto"].includes(String(v.path)) ||
+    !["forex", "crypto", "smc"].includes(String(v.path)) ||
     !Array.isArray(v.sources) ||
     !v.sources.every((x) => typeof x === "string") ||
     quizSourceProblems(v.sources as string[]).length > 0 ||

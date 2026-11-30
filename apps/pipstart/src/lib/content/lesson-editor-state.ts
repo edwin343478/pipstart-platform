@@ -70,7 +70,11 @@ export type LessonEditorEvent =
   | {
       type: "result";
       result: LessonDraftResult;
-      identity: { id: string; path: "forex" | "crypto"; parent: string };
+      identity: {
+        id: string;
+        path: "forex" | "crypto" | "smc";
+        parent: string;
+      };
     }
   | { type: "latest"; result: LessonDraftResult }
   | { type: "use-latest" };

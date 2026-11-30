@@ -179,10 +179,12 @@ describe("M22 MP05c-2 snapshot content source", { timeout: 60_000 }, () => {
     expect(snap.presentation.curriculumPresentation).toEqual(
       curriculumPresentation,
     );
-    // The lesson order rule follows the curriculum's path order.
-    expect(snap.registry.lessonPathOrder).toEqual(
-      learningPaths.map((path) => path.id),
-    );
+    // The lesson order rule follows the curriculum's path order (a hidden path is left out).
+    expect(
+      snap.registry.lessonPathOrder.filter((path) =>
+        learningPaths.some((entry) => entry.id === path),
+      ),
+    ).toEqual(learningPaths.map((path) => path.id));
     // Every presentation entry belongs to a real item, so none is lost in the store.
     const ids = new Set(manifest.map((item) => item.id));
     for (const id of Object.keys(codeCurriculumPresentation))

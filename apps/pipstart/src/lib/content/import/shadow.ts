@@ -26,7 +26,7 @@ import { hrefFor } from "../routes";
 export type StoreRow = {
   id: string;
   family: "course" | "module" | "lesson" | "quiz" | "analysis";
-  learningPath: "forex" | "crypto" | null;
+  learningPath: "forex" | "crypto" | "smc" | null;
   parentId: string | null;
   body: Record<string, unknown>;
 };

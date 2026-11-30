@@ -36,7 +36,10 @@ import { StaffLessonPreview } from "./staff-lesson-preview";
 import { useDraftLeaveGuard } from "./use-draft-leave-guard";
 import s from "@/components/admin-preview/admin-preview.module.css";
 import styles from "./staff-lesson-editor.module.css";
-export type LessonEditorCreation = { path: "forex" | "crypto"; parent: string };
+export type LessonEditorCreation = {
+  path: "forex" | "crypto" | "smc";
+  parent: string;
+};
 const labels: Record<
   Exclude<keyof LessonDraftFields, "objectives" | "sources">,
   string
@@ -391,12 +394,13 @@ export function StaffLessonEditor({
                   onChange={(e) =>
                     setIdentity({
                       ...identity,
-                      path: e.target.value as "forex" | "crypto",
+                      path: e.target.value as "forex" | "crypto" | "smc",
                     })
                   }
                 >
                   <option value="forex">Forex</option>
                   <option value="crypto">Crypto</option>
+                  <option value="smc">Smart Money Concepts</option>
                 </select>
               </label>
               <label>

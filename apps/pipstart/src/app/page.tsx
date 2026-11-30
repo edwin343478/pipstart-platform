@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { AuthenticatedNavigationProvider } from "../components/authenticated-navigation-provider";
 import { PrimaryNavigation } from "../components/primary-navigation";
+import { smcEnabled } from "../lib/learning-path-visibility";
 import { createPageMetadata } from "../lib/seo";
 import styles from "./page.module.css";
 
@@ -89,6 +90,7 @@ export default function Home() {
         <AuthenticatedNavigationProvider>
           <PrimaryNavigation
             analysisLinkClassName={styles.analysisLink}
+            showTradingStrategies={smcEnabled()}
             className={styles.navigation}
             menuButtonClassName={styles.menuButton}
             mobileSignInClassName={styles.mobileSignIn}

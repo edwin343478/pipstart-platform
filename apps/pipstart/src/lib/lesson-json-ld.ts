@@ -25,7 +25,11 @@ export function createLessonJsonLd(lesson: PublishedLesson) {
     isAccessibleForFree: true,
     learningResourceType: "Lesson",
     ...(levelNumber ? { educationalLevel: `Level ${levelNumber}` } : {}),
-    about: lesson.learningPath === "forex" ? "Forex" : "Cryptocurrency",
+    about: {
+      forex: "Forex",
+      crypto: "Cryptocurrency",
+      smc: "Smart Money Concepts",
+    }[lesson.learningPath],
     teaches: lesson.objectives,
     timeRequired: `PT${lesson.estimatedMinutes}M`,
     datePublished: lesson.publishedDate,

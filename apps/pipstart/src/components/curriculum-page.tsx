@@ -76,7 +76,7 @@ export function CurriculumPage({
     : course.modules.flatMap((item) => item.lessons);
   const pathProgress = {
     eventName:
-      learningPath.id === "forex"
+      learningPath.id !== "crypto"
         ? "pipstart:forex-progress-change"
         : "pipstart:crypto-progress-change",
     storageKey: getLearningProgressStorageKey(

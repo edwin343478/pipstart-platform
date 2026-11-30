@@ -107,7 +107,7 @@ function identity(v: Record<string, unknown>) {
   return (
     (pathless.includes(String(v.family))
       ? v.learning_path === null
-      : ["forex", "crypto"].includes(String(v.learning_path))) &&
+      : ["forex", "crypto", "smc"].includes(String(v.learning_path))) &&
     (root ? v.parent_id === null : id(v.parent_id))
   );
 }

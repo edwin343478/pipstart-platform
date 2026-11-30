@@ -474,7 +474,8 @@ export function StaffContentWorkspace({
                             !row.trashed &&
                             row.family === "module" &&
                             (row.learning_path === "forex" ||
-                              row.learning_path === "crypto") && (
+                              row.learning_path === "crypto" ||
+                              row.learning_path === "smc") && (
                               <a
                                 className={styles.rowLink}
                                 aria-label={"New quiz in module " + row.id}

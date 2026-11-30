@@ -5,7 +5,7 @@ import { getCurriculumCourse, getCurriculumModule } from "./curriculum";
 import { getLearningProgressStorageKey } from "./learning-progress-storage";
 
 export function getLearningQuizContext(
-  learningPath: "crypto" | "forex",
+  learningPath: "crypto" | "forex" | "smc",
   courseId: string,
   moduleId?: string,
 ) {
@@ -43,7 +43,7 @@ export function getLearningQuizContext(
 }
 
 export function getLearningQuizClientContext(
-  learningPath: "crypto" | "forex",
+  learningPath: "crypto" | "forex" | "smc",
   courseId: string,
   moduleId?: string,
 ) {

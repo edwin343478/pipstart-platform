@@ -14,6 +14,8 @@ import { cryptoLevel6Lessons } from "./lessons/crypto/level-6-lessons";
 import { cryptoLevel5Lessons } from "./lessons/crypto/level-5-lessons";
 import { cryptoLevel4Lessons } from "./lessons/crypto/level-4-lessons";
 import { cryptoLevel3Lessons } from "./lessons/crypto/level-3-lessons";
+import { smcLevel0Lessons } from "./lessons/smc/level-0-lessons";
+import { learningPathVisible } from "../lib/learning-path-visibility";
 
 import { relationshipsThatCanChangeSections } from "./lessons/forex/relationships-that-can-change-sections";
 import {
@@ -397,25 +399,29 @@ const allLessonDocuments = [
   ...cryptoLevel9Lessons,
   ...cryptoLevel10Lessons,
   lessonDocument(draftSecurityMetadata, draftSecurityBlocks),
+  ...smcLevel0Lessons,
 ];
 
 export { buildLessonHref };
 
-const documentsWithTerms = allLessonDocuments.map((document) =>
-  document.metadata.learningPath === "crypto"
-    ? {
-        ...document,
-        metadata: {
-          ...document.metadata,
-          relatedTermSlugs: getCryptoLessonTermSlugs(document),
-        },
-      }
-    : document,
-);
+// SMC-a: lessons of a hidden learning path stay out of every public list.
+const documentsWithTerms = allLessonDocuments
+  .filter((document) => learningPathVisible(document.metadata.learningPath))
+  .map((document) =>
+    document.metadata.learningPath === "crypto"
+      ? {
+          ...document,
+          metadata: {
+            ...document.metadata,
+            relatedTermSlugs: getCryptoLessonTermSlugs(document),
+          },
+        }
+      : document,
+  );
 // MP05c-2: lessons are ordered by one explicit rule for both sources: learning path in the
 // curriculum's order, then level, then (in selectPublishableLessons) position. Ties keep their
 // source order, which is curriculum order for the store.
-export const lessonPathOrder = ["forex", "crypto"] as const;
+export const lessonPathOrder = ["forex", "crypto", "smc"] as const;
 const levelNumber = (level: string) =>
   Number(/^level-(\d+)$/.exec(level)?.[1] ?? 1e9);
 const inCurriculumOrder = (documents: readonly LessonDocument[]) =>
@@ -492,7 +498,10 @@ export const cryptoLessonDocuments = getPublishedLessons({
   learningPath: "crypto",
 });
 
-export function getPublishedLesson(path: "crypto" | "forex", slug: string) {
+export function getPublishedLesson(
+  path: "crypto" | "forex" | "smc",
+  slug: string,
+) {
   return publishedLessons.find(
     (lesson) => lesson.learningPath === path && lesson.slug === slug,
   );

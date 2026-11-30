@@ -30,7 +30,9 @@ export default async function Page({
     keys === "parent,path" &&
     typeof params.parent === "string" &&
     draftId(params.parent) &&
-    (params.path === "forex" || params.path === "crypto")
+    (params.path === "forex" ||
+      params.path === "crypto" ||
+      params.path === "smc")
   ) {
     const creation = { path: params.path, parent: params.parent } as const;
     return (

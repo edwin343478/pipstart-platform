@@ -132,7 +132,9 @@ export function checkNewItem(item: NewItem): string | null {
   const learning = item.family !== "analysis";
   if (
     learning !==
-    (item.learningPath === "forex" || item.learningPath === "crypto")
+    (item.learningPath === "forex" ||
+      item.learningPath === "crypto" ||
+      item.learningPath === "smc")
   )
     return "Unsupported content family or path";
   const rootless = item.family === "course" || item.family === "analysis";

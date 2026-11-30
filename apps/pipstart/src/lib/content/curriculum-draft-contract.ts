@@ -96,7 +96,7 @@ export function validDraftInput(v: unknown): v is CurriculumDraftInput {
   return (
     v.kind === "create" &&
     exact(v, "family,fields,id,kind,level,parent,path,reason") &&
-    ["forex", "crypto"].includes(String(v.path)) &&
+    ["forex", "crypto", "smc"].includes(String(v.path)) &&
     (v.family === "course"
       ? v.parent === null && curriculumLevel(v.level)
       : v.family === "module" && draftId(v.parent) && v.level === null)

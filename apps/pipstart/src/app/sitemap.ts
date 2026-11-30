@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { analysisPosts } from "./analysis/posts";
 import { publishedLessons } from "../content/lesson-registry";
 import { learningPaths, publishedHierarchyRoutes } from "../lib/curriculum";
+import { smcEnabled } from "../lib/learning-path-visibility";
 import { seoEntries, siteUrl } from "../lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -22,9 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const quizRouteSet = new Set<string>(quizRoutes);
   const hierarchyRouteSet = new Set<string>(publishedHierarchyRoutes);
   const lessonRouteSet = new Set(publishedLessons.map(({ href }) => href));
+  const smcVisible = smcEnabled();
   const staticRoutes = seoEntries
     .filter(
       ({ path }) =>
+        (smcVisible ||
+          (path !== "/trading-strategies" && !path.startsWith("/learn/smc"))) &&
         !hierarchyRouteSet.has(path) &&
         !lessonRouteSet.has(path) &&
         !quizRouteSet.has(path),

@@ -23,7 +23,7 @@ import s from "@/components/admin-preview/admin-preview.module.css";
 import styles from "./staff-curriculum-editor.module.css";
 export type EditorCreation = {
   family: "course" | "module";
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   parent: string;
   level: string;
 };
@@ -277,12 +277,13 @@ export function StaffCurriculumEditor({
                   onChange={(e) =>
                     setIdentity({
                       ...identity,
-                      path: e.target.value as "forex" | "crypto",
+                      path: e.target.value as "forex" | "crypto" | "smc",
                     })
                   }
                 >
                   <option value="forex">Forex</option>
                   <option value="crypto">Crypto</option>
+                  <option value="smc">Smart Money Concepts</option>
                 </select>
               </label>
               {creation.family === "course" ? (

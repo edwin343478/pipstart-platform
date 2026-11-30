@@ -5,7 +5,7 @@ import { getCurriculumModule } from "./curriculum";
 import type { LessonPageClientProps, LessonTarget } from "./lesson-page-data";
 
 export function prepareLessonPageData(props: {
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   lesson: PublishedLesson;
   lessons: readonly PublishedLesson[];
   contextTitle: string;

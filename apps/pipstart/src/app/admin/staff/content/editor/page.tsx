@@ -32,7 +32,7 @@ export default async function Page({
   let item = null;
   const creation = {
     family: "course" as "course" | "module",
-    path: "forex" as "forex" | "crypto",
+    path: "forex" as "forex" | "crypto" | "smc",
     parent: "",
     level: "level-1",
   };
@@ -65,12 +65,12 @@ export default async function Page({
       notFound();
     if (
       params.path !== undefined &&
-      !["forex", "crypto"].includes(String(params.path))
+      !["forex", "crypto", "smc"].includes(String(params.path))
     )
       notFound();
     if (params.parent !== undefined && !draftId(params.parent)) notFound();
     creation.family = params.family;
-    creation.path = (params.path ?? "forex") as "forex" | "crypto";
+    creation.path = (params.path ?? "forex") as "forex" | "crypto" | "smc";
     creation.parent = String(params.parent ?? "");
   }
   return (

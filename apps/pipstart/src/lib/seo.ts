@@ -97,6 +97,19 @@ export const seoEntries = [
     description:
       "Begin with Bitcoin's purpose, decentralized network and core ideas.",
   },
+  // SMC-a: listed in the sitemap only while the SMC path is visible (sitemap.ts).
+  {
+    path: "/trading-strategies",
+    title: "Trading Strategies",
+    description:
+      "Learn trading strategies one rule at a time, starting with Smart Money Concepts.",
+  },
+  {
+    path: "/learn/smc",
+    title: "Learn Smart Money Concepts",
+    description:
+      "Follow a structured Smart Money Concepts curriculum from market structure and liquidity to a tested trading plan.",
+  },
   {
     path: "/analysis",
     title: "Market Analysis",

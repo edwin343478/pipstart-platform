@@ -11,7 +11,7 @@ export const LESSON_DRAFT_RISK =
 export type LessonCreation = {
   kind: "create";
   id: string;
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   parent: string;
   order: number;
   fields: LessonDraftFields;
@@ -26,7 +26,7 @@ export function parseLessonCreation(v: unknown): LessonCreation | null {
     v.kind !== "create" ||
     !draftId(v.id) ||
     !draftId(v.parent) ||
-    !["forex", "crypto"].includes(String(v.path)) ||
+    !["forex", "crypto", "smc"].includes(String(v.path)) ||
     !Number.isSafeInteger(v.order) ||
     Number(v.order) < 1 ||
     Number(v.order) > 10000 ||
@@ -57,7 +57,7 @@ export function parseLessonCreation(v: unknown): LessonCreation | null {
   return {
     kind: "create",
     id: v.id,
-    path: v.path as "forex" | "crypto",
+    path: v.path as "forex" | "crypto" | "smc",
     parent: v.parent,
     order: Number(v.order),
     fields: f.data,

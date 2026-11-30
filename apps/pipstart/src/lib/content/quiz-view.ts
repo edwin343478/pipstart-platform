@@ -72,7 +72,7 @@ export async function runQuizView(
       kind: "ready",
       view: {
         id: d.id,
-        path: d.path as "forex" | "crypto",
+        path: d.path as "forex" | "crypto" | "smc",
         parent: d.parent,
         scope: projected.scope,
         revision,

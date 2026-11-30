@@ -37,7 +37,10 @@ export function newQuizQuestion(
 }
 
 /** Package 5: where a new quiz is created; the server derives everything else. */
-export type QuizEditorCreation = { path: "forex" | "crypto"; parent: string };
+export type QuizEditorCreation = {
+  path: "forex" | "crypto" | "smc";
+  parent: string;
+};
 /** The empty starting point for a new module quiz: version 1 and one starter question. */
 export function newQuizView(creation: QuizEditorCreation): QuizDraftView {
   return {

@@ -265,7 +265,7 @@ export const lessonBlockSchema = schema(validBlock),
 export type LessonDraftView = {
   canPrepareForPublication?: boolean;
   id: string;
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   parent: string;
   revision: number;
   bodySha256: string;

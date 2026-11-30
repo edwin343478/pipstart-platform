@@ -36,7 +36,7 @@ export default async function Page({
     notFound();
   if (
     params.path !== undefined &&
-    !["forex", "crypto"].includes(String(params.path))
+    !["forex", "crypto", "smc"].includes(String(params.path))
   )
     notFound();
   if (params.parent !== undefined && !draftId(params.parent)) notFound();
@@ -71,7 +71,7 @@ export default async function Page({
       <StaffLessonEditor
         item={result?.kind === "ready" ? result.item : null}
         creation={{
-          path: (params.path ?? "forex") as "forex" | "crypto",
+          path: (params.path ?? "forex") as "forex" | "crypto" | "smc",
           parent: String(params.parent ?? ""),
         }}
       />

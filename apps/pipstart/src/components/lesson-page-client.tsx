@@ -42,6 +42,12 @@ function sectionsFor(lesson: LessonPageData): LessonSection[] {
   return sections;
 }
 
+const learningPathLabels = {
+  forex: "Forex",
+  crypto: "Crypto",
+  smc: "SMC",
+} as const;
+
 export function LessonPageClient({
   path,
   lesson,
@@ -54,19 +60,24 @@ export function LessonPageClient({
 }: LessonPageClientProps) {
   const level = /^level-(\d+)$/.exec(lesson.level)?.[1] ?? lesson.level;
   const isForex = path === "forex";
+  // Smart Money Concepts lessons keep progress in the Forex format, under their own keys.
+  const forexFormat = path !== "crypto";
+  const pathLabel = learningPathLabels[path];
   const progress = usePermanentProgress({
     courseId: lesson.course,
-    eventName: isForex
+    eventName: forexFormat
       ? FOREX_PROGRESS_CHANGE_EVENT
       : CRYPTO_PROGRESS_CHANGE_EVENT,
     lessonId: lesson.id,
-    parse: isForex ? parseLessonProgress : parseCryptoLessonProgress,
-    serialize: isForex
+    parse: forexFormat ? parseLessonProgress : parseCryptoLessonProgress,
+    serialize: forexFormat
       ? serializeLessonProgress
       : serializeCryptoLessonProgress,
     storageKey:
       progressKey ??
-      (isForex ? FOREX_LEVEL_ONE_PROGRESS_KEY : CRYPTO_LEVEL_ONE_PROGRESS_KEY),
+      (forexFormat
+        ? FOREX_LEVEL_ONE_PROGRESS_KEY
+        : CRYPTO_LEVEL_ONE_PROGRESS_KEY),
     validIds: lessons.map((item) => item.id),
   });
   const currentIndex = lessons.findIndex((item) => item.id === lesson.id);
@@ -86,8 +97,7 @@ export function LessonPageClient({
         ctaLabel:
           lesson.level === "level-0" && isForex
             ? "You've finished Level 0 — start Level 1"
-            : (resolvedQuizTarget?.label ??
-              `Return to ${path === "forex" ? "Forex" : "Crypto"} levels`),
+            : (resolvedQuizTarget?.label ?? `Return to ${pathLabel} levels`),
         ctaHref:
           lesson.level === "level-0" && isForex
             ? "/learn/forex/level-1"
@@ -125,8 +135,7 @@ export function LessonPageClient({
           PipStart
         </Link>
         <Link className={styles.allLevels} href={`/learn/${path}`}>
-          <span aria-hidden="true">‹</span> All {isForex ? "Forex" : "Crypto"}{" "}
-          levels
+          <span aria-hidden="true">‹</span> All {pathLabel} levels
         </Link>
         <span className={styles.headerContext}>
           Level {level} · {contextTitle}

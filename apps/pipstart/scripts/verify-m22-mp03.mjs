@@ -155,6 +155,8 @@ export const MP03_SQL_INPUTS = Object.freeze([
   "apps/pipstart/scripts/test-ta-trade-ideas.sql",
   "supabase/migrations/20261128090000_pipstart_ta_status_history.sql",
   "apps/pipstart/scripts/test-ta-status-history.sql",
+  "supabase/migrations/20261130090000_pipstart_smc_learning_path.sql",
+  "apps/pipstart/scripts/test-smc-learning-path.sql",
 ]);
 export function checkedMp03Manifest(repositoryRoot, manifest) {
   if (
@@ -303,6 +305,8 @@ export async function verifyStaffCore(
     tradeIdeasHead: false,
     statusHistoryStaged: false,
     statusHistoryHead: false,
+    smcPathStaged: false,
+    smcPathHead: false,
     schedulerStaged: false,
     schedulerHead: false,
     schedulerOverlap: false,
@@ -2116,6 +2120,31 @@ export async function verifyStaffCore(
       ) === "t";
     if (!result.statusHistoryHead)
       throw Error("Status history rule/grant/head failed");
+    // SMC-a: the third learning path 'smc' (table check, create, import, snapshot order), staged last.
+    sql(
+      database,
+      fs.readFileSync(
+        path.join(
+          root,
+          "supabase/migrations/20261130090000_pipstart_smc_learning_path.sql",
+        ),
+        "utf8",
+      ),
+    );
+    sql(
+      database,
+      fs.readFileSync(
+        path.join(root, "apps/pipstart/scripts/test-smc-learning-path.sql"),
+        "utf8",
+      ),
+    );
+    result.smcPathStaged = true;
+    result.smcPathHead =
+      sql(
+        database,
+        "select pg_get_constraintdef(oid) like '%smc%' and not has_function_privilege('authenticated','pipstart_editorial_private.import_item(text,text,text,text,jsonb,text,text)','execute') from pg_constraint where conrelid='pipstart_editorial_private.items'::regclass and conname='items_learning_path_check';",
+      ) === "t";
+    if (!result.smcPathHead) throw Error("SMC path check/grant/head failed");
     cleanup();
     result.passed =
       result.staged &&
@@ -2200,6 +2229,8 @@ export async function verifyStaffCore(
       result.tradeIdeasHead &&
       result.statusHistoryStaged &&
       result.statusHistoryHead &&
+      result.smcPathStaged &&
+      result.smcPathHead &&
       result.schedulerStaged &&
       result.schedulerHead &&
       result.schedulerOverlap &&

@@ -17,7 +17,7 @@ export type QuizGovernanceView = {
 };
 export type QuizReadView = {
   id: string;
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   parent: string;
   scope: QuizDraftView["scope"];
   revision: number;

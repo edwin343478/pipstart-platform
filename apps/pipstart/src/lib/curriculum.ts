@@ -9,6 +9,7 @@ import { forexLessons } from "../app/learn/forex/level-1/lessons";
 import { getPublishedLessons } from "../content/lesson-registry";
 import { shadowCurriculum } from "./content/import/shadow";
 import { contentSnapshotRows } from "./content/source";
+import { smcEnabled } from "./learning-path-visibility";
 
 export type CurriculumAssessmentRequirement = {
   assessmentId: string;
@@ -63,7 +64,7 @@ export type CurriculumLevel = {
 
 export type LearningPath = {
   href: `/${string}`;
-  id: "crypto" | "forex";
+  id: "crypto" | "forex" | "smc";
   levels: readonly CurriculumLevel[];
   status: PublicationStatus;
   title: string;
@@ -138,6 +139,26 @@ const forexAdvancedForexLessons = getPublishedLessons({
   course: "advanced-forex",
   module: "advanced-forex-foundations",
 });
+
+const smcOrientationLessons = getPublishedLessons({
+  learningPath: "smc",
+  level: "level-0",
+  course: "smc-orientation",
+  module: "smc-orientation-and-honest-limits",
+});
+
+// SMC levels 1-10 are added with their content (SMC-b onwards); until then they have no courses.
+const smcLaterLevels: CurriculumLevel[] = Array.from(
+  { length: 10 },
+  (_, index) => ({
+    courses: [],
+    href: `/learn/smc/level-${index + 1}` as const,
+    id: `level-${index + 1}`,
+    order: index + 1,
+    status: "published" as const,
+    title: `Level ${index + 1}`,
+  }),
+);
 
 const allLearningPaths: LearningPath[] = [
   {
@@ -1624,6 +1645,81 @@ const allLearningPaths: LearningPath[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    href: "/learn/smc",
+    id: "smc",
+    // SMC-a: hidden until every level is written (learning-path-visibility.ts).
+    status: smcEnabled() ? "published" : "draft",
+    title: "Smart Money Concepts Path",
+    levels: [
+      {
+        href: "/learn/smc/level-0",
+        id: "level-0",
+        order: 0,
+        status: "published",
+        title: "Level 0",
+        courses: [
+          {
+            description:
+              "What Smart Money Concepts claim, how orders move price, the risks and a map of the path.",
+            href: "/learn/smc/level-0/smc-orientation",
+            id: "smc-orientation",
+            order: 1,
+            status: "published",
+            title: "SMC Orientation",
+            modules: [
+              {
+                description:
+                  "Three lessons on the language of Smart Money Concepts, the order book behind every candle, and the limits of the method.",
+                href: "/learn/smc/level-0/smc-orientation/smc-orientation-and-honest-limits",
+                id: "smc-orientation-and-honest-limits",
+                order: 1,
+                status: "published",
+                title: "Orientation and Honest Limits",
+                assessmentRequirements: [
+                  {
+                    assessmentId: "smc-orientation-quiz",
+                    completionPolicy: "any-passed-version",
+                  },
+                ],
+                lessons: [
+                  ...smcOrientationLessons.map((lesson) => ({
+                    estimatedMinutes: lesson.estimatedMinutes,
+                    href: lesson.href,
+                    id: lesson.id,
+                    objectives: lesson.objectives,
+                    order: lesson.position,
+                    prerequisites: lesson.prerequisites,
+                    relatedLessonIds: lesson.relatedLessonIds,
+                    relatedTermSlugs: lesson.relatedTermSlugs,
+                    status: lesson.status,
+                    title: lesson.title,
+                    type: "lesson" as const,
+                  })),
+                  {
+                    estimatedMinutes: 10,
+                    href: "/learn/smc/level-0/quiz",
+                    id: "smc-orientation-quiz",
+                    objectives: [
+                      "Check the SMC vocabulary, the order-book basics and the limits of the method.",
+                    ],
+                    order: 4,
+                    prerequisites: ["smc-risks-myths-and-path-map"],
+                    relatedLessonIds: [],
+                    relatedTermSlugs: [],
+                    status: "published",
+                    title: "Orientation and Honest Limits quiz",
+                    type: "quiz",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      ...smcLaterLevels,
     ],
   },
 ];

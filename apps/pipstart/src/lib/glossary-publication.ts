@@ -5,7 +5,8 @@ import {
 } from "./glossary-search";
 export type GlossaryLessonContext = {
   id: string;
-  learningPath: GlossaryCourse;
+  // SMC lessons have no glossary course; they never match an entry.
+  learningPath: GlossaryCourse | "smc";
   title: string;
   href: string;
 };

@@ -61,7 +61,7 @@ export function hrefFor(target: RouteTarget): `/${string}` {
 }
 
 const isPath = (value: string): value is LearningPath =>
-  value === "forex" || value === "crypto";
+  value === "forex" || value === "crypto" || value === "smc";
 
 /**
  * Every target a URL could mean, by shape alone. A level URL is also its first lesson,

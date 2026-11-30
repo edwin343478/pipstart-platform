@@ -135,15 +135,15 @@ export function ForexFoundationsQuiz({
   const progress = usePermanentProgress({
     courseId: assessment.courseId,
     eventName:
-      assessment.learningPath === "forex"
+      assessment.learningPath !== "crypto"
         ? FOREX_PROGRESS_CHANGE_EVENT
         : CRYPTO_PROGRESS_CHANGE_EVENT,
     parse:
-      assessment.learningPath === "forex"
+      assessment.learningPath !== "crypto"
         ? parseLessonProgress
         : parseCryptoLessonProgress,
     serialize:
-      assessment.learningPath === "forex"
+      assessment.learningPath !== "crypto"
         ? serializeLessonProgress
         : serializeCryptoLessonProgress,
     storageKey: context.progressKey,
@@ -490,7 +490,7 @@ export function ForexFoundationsQuiz({
       <LearningHeader
         allLevelsClassName={styles.headerLink}
         allLevelsHref={`/learn/${assessment.learningPath}`}
-        allLevelsLabel={`All ${assessment.learningPath === "forex" ? "Forex" : "Crypto"} levels`}
+        allLevelsLabel={`All ${{ forex: "Forex", crypto: "Crypto", smc: "SMC" }[assessment.learningPath]} levels`}
         brandClassName={styles.headerBrand}
         className={styles.header}
         contextClassName={styles.headerContext}

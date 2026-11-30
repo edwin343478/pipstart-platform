@@ -20,6 +20,8 @@ import { riskManagementFoundationsQuizV1 } from "./risk-management-foundations-a
 import { chartFoundationsQuizV1 } from "./chart-foundations-assessment";
 import { technicalToolFoundationsQuizV1 } from "./technical-tool-foundations-assessment";
 import { brokerFoundationsQuizV1 } from "./broker-foundations-assessment";
+import { smcOrientationQuizV1 } from "./smc-orientation-assessment";
+import { learningPathVisible } from "./learning-path-visibility";
 import type { AssessmentDefinition, AssessmentQuestion } from "./assessment";
 import { shadowQuiz } from "./content/import/shadow";
 import {
@@ -180,7 +182,8 @@ const codeAssessmentRegistry: readonly AssessmentDefinition[] = [
   psychologyFoundationsQuizV1,
   strategyDevelopmentFoundationsQuizV1,
   advancedForexFoundationsQuizV1,
-];
+  smcOrientationQuizV1,
+].filter((quiz) => learningPathVisible(quiz.learningPath));
 
 // MP05c-2: under the snapshot source, an approved store quiz replaces the code definition with
 // the same ID and version, and new quizzes are added. Older code versions stay, so attempts

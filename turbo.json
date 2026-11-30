@@ -7,7 +7,11 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "env": ["PIPSTART_STORE_FAMILIES", "VERCEL_DEPLOYMENT_ID"],
+      "env": [
+        "PIPSTART_STORE_FAMILIES",
+        "PIPSTART_SMC_ENABLED",
+        "VERCEL_DEPLOYMENT_ID"
+      ],
       "passThroughEnv": ["SUPABASE_SECRET_KEY"],
       "outputs": [".next/**", "!.next/cache/**", "out/**", "dist/**"]
     },

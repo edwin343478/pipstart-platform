@@ -8,7 +8,7 @@ import { prepareLessonPageData } from "../lib/lesson-page-server-data";
 import type { LessonTarget } from "../lib/lesson-page-data";
 
 type Props = {
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   lesson: PublishedLesson;
   lessons: readonly PublishedLesson[];
   contextTitle: string;

@@ -21,8 +21,8 @@ const manifest = JSON.parse(
   ),
 );
 test("complete checked-in MP03 SQL inputs match exact ordered scope", () => {
-  assert.equal(MP03_SQL_INPUTS.length, 65);
-  assert.deepEqual(MP03_SQL_INPUTS.slice(-42), [
+  assert.equal(MP03_SQL_INPUTS.length, 67);
+  assert.deepEqual(MP03_SQL_INPUTS.slice(-44), [
     "supabase/migrations/20261030090000_pipstart_m22_editorial_store.sql",
     "apps/pipstart/scripts/test-m22-editorial-store.sql",
     "supabase/migrations/20261031090000_pipstart_m22_editorial_import.sql",
@@ -65,6 +65,8 @@ test("complete checked-in MP03 SQL inputs match exact ordered scope", () => {
     "apps/pipstart/scripts/test-ta-trade-ideas.sql",
     "supabase/migrations/20261128090000_pipstart_ta_status_history.sql",
     "apps/pipstart/scripts/test-ta-status-history.sql",
+    "supabase/migrations/20261130090000_pipstart_smc_learning_path.sql",
+    "apps/pipstart/scripts/test-smc-learning-path.sql",
   ]);
   assert.deepEqual(checkedMp03Manifest(root, manifest), manifest.files);
 });

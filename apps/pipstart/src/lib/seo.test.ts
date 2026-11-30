@@ -7,6 +7,7 @@ import sitemap from "../app/sitemap";
 import { JsonLd } from "../components/json-ld";
 import { publishedLessons } from "../content/lesson-registry";
 import { publishedHierarchyRoutes } from "./curriculum";
+import { learningPathVisible } from "./learning-path-visibility";
 import {
   createArticleJsonLd,
   createBreadcrumbJsonLd,
@@ -116,8 +117,14 @@ describe("PipStart SEO infrastructure", () => {
   it("publishes every registered route in the sitemap", () => {
     const urls = sitemap().map((entry) => entry.url);
 
+    // SMC-a: the SMC hub and path stay out of the sitemap while the path is hidden.
+    const hidden = (path: string) =>
+      path === "/trading-strategies" || path.startsWith("/learn/smc");
     for (const entry of seoEntries) {
-      expect(urls).toContain(new URL(entry.path, siteUrl).href);
+      const url = new URL(entry.path, siteUrl).href;
+      if (hidden(entry.path) && !learningPathVisible("smc"))
+        expect(urls).not.toContain(url);
+      else expect(urls).toContain(url);
     }
     expect(new Set(urls).size).toBe(urls.length);
   });

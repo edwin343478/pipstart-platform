@@ -27,7 +27,7 @@ export type AssessmentDefinition = {
   version: number;
   title: string;
   scope: "lesson" | "module" | "course";
-  learningPath: "crypto" | "forex";
+  learningPath: "crypto" | "forex" | "smc";
   courseId: string;
   moduleId?: string;
   lessonId?: string;

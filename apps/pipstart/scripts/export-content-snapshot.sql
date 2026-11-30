@@ -31,7 +31,7 @@ tree as (
   select a.*,
     array[
       '0',
-      case a.learning_path when 'forex' then '0' else '1' end,
+      case a.learning_path when 'forex' then '0' when 'crypto' then '1' else '2' end,
       lpad(coalesce(substring(a.body->'metadata'->>'level' from '^level-(\d+)$'), '999999'), 6, '0'),
       lpad((a.body->'metadata'->'placement'->>'order'), 9, '0'),
       a.id

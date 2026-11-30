@@ -96,7 +96,7 @@ describe("M22 MP05b shadow-read parity with today's site", async () => {
     const site = sitemap()
       .map((entry) => new URL(entry.url).pathname.replace(/\/$/, ""))
       .filter((path) =>
-        /^\/(learn\/(forex|crypto)\/level-|analysis\/)/.test(path),
+        /^\/(learn\/(forex|crypto|smc)\/level-|analysis\/)/.test(path),
       );
     expect(new Set(site)).toEqual(urls);
   });

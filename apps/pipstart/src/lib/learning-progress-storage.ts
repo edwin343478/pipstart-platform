@@ -1,4 +1,4 @@
-export type LearningProgressPath = "crypto" | "forex";
+export type LearningProgressPath = "crypto" | "forex" | "smc";
 
 const legacyStorageKeys: Record<string, string> = {
   "crypto:level-1:bitcoin": "pipstart:learn:crypto:level-1:progress",

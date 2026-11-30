@@ -12,7 +12,7 @@ export const contentFamilies = [
   "analysis",
 ] as const;
 export type ContentFamily = (typeof contentFamilies)[number];
-export type LearningPath = "forex" | "crypto";
+export type LearningPath = "forex" | "crypto" | "smc";
 
 /** Permanent identity. Learning content has a path; analysis posts have none and no parent. */
 export type ContentIdentity =

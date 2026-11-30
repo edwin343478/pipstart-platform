@@ -25,7 +25,7 @@ export type LessonPageData = Pick<
   keyTerms?: { name: string; href: string }[];
 };
 export type LessonPageClientProps = {
-  path: "forex" | "crypto";
+  path: "forex" | "crypto" | "smc";
   lesson: LessonPageData;
   lessons: readonly LessonNavigationEntry[];
   contextTitle: string;

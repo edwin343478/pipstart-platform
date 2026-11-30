@@ -26,8 +26,17 @@ const navigationItems: readonly NavigationItem[] = [
   { href: "/faq", label: "FAQ" },
 ];
 
+// The Trading Strategies hub sits after the two learning paths.
+const withTradingStrategies: readonly NavigationItem[] = [
+  ...navigationItems.slice(0, 3),
+  { href: "/trading-strategies", label: "Trading Strategies" },
+  ...navigationItems.slice(3),
+];
+
 type PrimaryNavigationProps = {
   analysisLinkClassName?: string;
+  /** SMC-a: the Trading Strategies link, shown only while the SMC path is visible. */
+  showTradingStrategies?: boolean;
   className?: string;
   menuButtonClassName?: string;
   mobileSignInClassName?: string;
@@ -37,6 +46,7 @@ type PrimaryNavigationProps = {
 
 export function PrimaryNavigation({
   analysisLinkClassName,
+  showTradingStrategies = false,
   className,
   menuButtonClassName,
   mobileSignInClassName,
@@ -103,32 +113,33 @@ export function PrimaryNavigation({
         className={navigationClassName}
         aria-label="Primary navigation"
       >
-        {navigationItems.map((item) =>
-          item.documentNavigation ? (
-            <a
-              href={item.href}
-              key={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </a>
-          ) : (
-            <Link
-              className={item.emphasized ? analysisLinkClassName : undefined}
-              href={item.href}
-              key={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-              {item.emphasized ? (
-                <svg aria-hidden="true" viewBox="0 0 20 20">
-                  <path d="m5 8 5 5 5-5" />
-                </svg>
-              ) : null}
-            </Link>
-          ),
+        {(showTradingStrategies ? withTradingStrategies : navigationItems).map(
+          (item) =>
+            item.documentNavigation ? (
+              <a
+                href={item.href}
+                key={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                className={item.emphasized ? analysisLinkClassName : undefined}
+                href={item.href}
+                key={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+                {item.emphasized ? (
+                  <svg aria-hidden="true" viewBox="0 0 20 20">
+                    <path d="m5 8 5 5 5-5" />
+                  </svg>
+                ) : null}
+              </Link>
+            ),
         )}
         <Link
           className={signInClassName}

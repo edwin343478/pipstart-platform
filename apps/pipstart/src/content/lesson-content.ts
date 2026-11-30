@@ -12,7 +12,7 @@ export type LessonMetadata = {
   course: string;
   description: string;
   estimatedMinutes: number;
-  learningPath: "crypto" | "forex";
+  learningPath: "crypto" | "forex" | "smc";
   level: string;
   module: string;
   objectives: string[];

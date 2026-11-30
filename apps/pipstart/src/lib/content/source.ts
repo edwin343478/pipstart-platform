@@ -19,6 +19,7 @@ import {
 
 import { contentFamilies, type ContentFamily } from "./contract";
 import { deliveredLearnerRow } from "./learner-publication";
+import { hiddenStoreIds, visibleStoreRows } from "../learning-path-visibility";
 import { jsonbText } from "./jsonb";
 import { checkContentBody } from "./validate";
 import type { StoreRow } from "./import/shadow";
@@ -28,7 +29,7 @@ export const CONTENT_SNAPSHOT_FORMAT = "pipstart-content-snapshot";
 export type SnapshotItem = {
   id: string;
   family: ContentFamily;
-  learningPath: "forex" | "crypto" | null;
+  learningPath: "forex" | "crypto" | "smc" | null;
   parentId: string | null;
   revisionNo: number;
   state: "approved";
@@ -164,7 +165,9 @@ export function parseContentSnapshotFile(text: string): ParsedContentSnapshot {
     const pathOk =
       item.family === "analysis"
         ? item.learningPath === null
-        : item.learningPath === "forex" || item.learningPath === "crypto";
+        : item.learningPath === "forex" ||
+          item.learningPath === "crypto" ||
+          item.learningPath === "smc";
     if (!pathOk) fail(`${where}: invalid learning path`);
     const expectedParent = parentFamily[item.family];
     if (expectedParent) {
@@ -235,8 +238,8 @@ export function parseContentSnapshotFile(text: string): ParsedContentSnapshot {
         id,
         family: "quiz" as const,
         learningPath:
-          m.learningPath === "crypto"
-            ? ("crypto" as const)
+          m.learningPath === "crypto" || m.learningPath === "smc"
+            ? m.learningPath
             : ("forex" as const),
         parentId: null,
         body,
@@ -316,9 +319,7 @@ const liveSnapshot = () => {
  * source (outside Production only) serves every group as before; otherwise a group listed in
  * PIPSTART_STORE_FAMILIES reads the deployment's live generation. Read once per server.
  */
-export function contentSnapshotRows(
-  group: StoreGroup = "curriculum",
-): StoreRow[] | null {
+function allSnapshotRows(group: StoreGroup): StoreRow[] | null {
   const local = localSnapshot();
   if (local) return local.rows;
   if (!storeGroups(process.env.PIPSTART_STORE_FAMILIES).includes(group))
@@ -326,11 +327,27 @@ export function contentSnapshotRows(
   return liveSnapshot()?.rows ?? null;
 }
 
+// SMC-a: rows of a hidden learning path never reach the site (learning-path-visibility.ts).
+export function contentSnapshotRows(
+  group: StoreGroup = "curriculum",
+): StoreRow[] | null {
+  const rows = allSnapshotRows(group);
+  return rows && visibleStoreRows(rows);
+}
+
 /** Every approved quiz version for the curriculum group, or null when it reads code. */
 export function contentSnapshotQuizVersions(): StoreRow[] | null {
   const local = localSnapshot();
-  if (local) return local.quizVersions;
-  if (!storeGroups(process.env.PIPSTART_STORE_FAMILIES).includes("curriculum"))
+  let versions: StoreRow[] | null;
+  if (local) versions = local.quizVersions;
+  else if (
+    !storeGroups(process.env.PIPSTART_STORE_FAMILIES).includes("curriculum")
+  )
     return null;
-  return liveSnapshot()?.quizVersions ?? null;
+  else versions = liveSnapshot()?.quizVersions ?? null;
+  if (!versions) return null;
+  const hidden = hiddenStoreIds(allSnapshotRows("curriculum") ?? []);
+  return visibleStoreRows(versions).filter(
+    (version) => !hidden.has(version.id),
+  );
 }
