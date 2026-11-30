@@ -52,14 +52,12 @@ const sections1: LessonSection[] = [
     shortTitle: "Why this lesson",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Smart Money Concepts (SMC) is a way of reading a price chart that has become popular with retail traders. It comes with its own vocabulary: break of structure, change of character, liquidity, order block, fair value gap, inducement. Before learning any rule, you need to know what each word refers to on a chart, and what it does not claim.",
-      },
-      {
-        type: "paragraph",
-        children:
           "This path teaches SMC as one set of chart-reading rules among many. Each word you learn here becomes a rule in a later level, with a clear test you can apply to a chart. If a word cannot be turned into something you can check, it is not useful yet.",
+        ],
       },
       {
         type: "takeaway",
@@ -74,14 +72,12 @@ const sections1: LessonSection[] = [
     shortTitle: "The core claim",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "SMC starts from an observation about size. Banks, funds and other large participants trade amounts that cannot be filled at one price in one moment. To buy a large amount, they need many sellers; to sell, many buyers. The places where many orders are waiting are therefore important to them.",
-      },
-      {
-        type: "paragraph",
-        children:
           "Many retail traders place stop losses and entry orders in similar places: just beyond obvious highs and lows, beyond trendlines and beyond round numbers. SMC calls these clusters of resting orders liquidity, and suggests that price often travels to them before a larger move.",
+        ],
       },
       {
         type: "definition",
@@ -112,9 +108,11 @@ const sections1: LessonSection[] = [
         ],
       },
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Later levels add tools built on these four: inducement, premium and discount, dealing ranges, and entry models. Each of them is a refinement, not a new idea.",
+        ],
       },
     ],
   },
@@ -172,14 +170,12 @@ const sections1: LessonSection[] = [
     shortTitle: "Origins",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Most SMC terms grew out of online trading communities over the last decade and spread through videos and forums. Different teachers use the same word in slightly different ways. For example, some accept a wick beyond a high as a break of structure, and others accept only a candle body close.",
-      },
-      {
-        type: "paragraph",
-        children:
           "Where sources disagree, this path chooses one rule and says so. The house rules are listed in the last section of this lesson so you can find them again.",
+        ],
       },
       {
         type: "example",
@@ -238,17 +234,75 @@ const sections1: LessonSection[] = [
     shortTitle: "Practice",
     blocks: [
       {
-        type: "practice",
-        title: "Check your understanding",
-        prompts: [
-          "In your own words, what does SMC mean by liquidity?",
+        type: "exercise",
+        prompt: "In your own words, what does SMC mean by liquidity?",
+      },
+      {
+        type: "exercise",
+        prompt:
           "A wick trades above the previous high and the body closes below it. Under this path's rules, is that a break of structure?",
-          "Name one thing SMC cannot do for a trader.",
+      },
+      {
+        type: "exercise",
+        prompt: "Name one thing SMC cannot do for a trader.",
+      },
+      {
+        type: "comparisonTable",
+        caption: "Check your answers after trying them",
+        columns: ["Question", "Worked answer", "What it shows"],
+        rows: [
+          [
+            "What liquidity means",
+            "The resting orders, such as stop losses and pending entries, that gather just beyond obvious highs and lows.",
+            "Liquidity is about orders, not the money in an account.",
+          ],
+          [
+            "Wick above, body below",
+            "No. Without a body close beyond the high it is a sweep, not a break of structure.",
+            "This path confirms a break only with a full body close.",
+          ],
+          [
+            "One limit of SMC",
+            "For example: it cannot show what banks are doing, guarantee a zone holds, or remove losing trades.",
+            "SMC organises the chart; it does not predict it.",
+          ],
         ],
-        answers: [
-          "The resting orders, such as stop losses and pending entries, that gather just beyond obvious highs and lows.",
-          "No. Without a body close beyond the high it is a sweep, not a break of structure.",
-          "For example: it cannot show what banks are doing, guarantee a zone holds, or remove losing trades.",
+      },
+      {
+        type: "section",
+        title: "",
+        paragraphs: [
+          "If an answer differed from yours, go back to the section it came from and try the question again before reading on. Saying the rule aloud, as if explaining it to someone else, is a good test that it has stuck.",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Before moving on",
+    shortTitle: "Final check",
+    blocks: [
+      {
+        type: "keyPoint",
+        checklist: true,
+        title: "Explain these in your own words",
+        points: [
+          "I can explain the core claim of SMC without saying it shows what banks are doing.",
+          "I can name the four building blocks and what each one describes.",
+          "I can define liquidity, a sweep, an order block and a fair value gap in one sentence each.",
+          "I can explain why this path needs a full body close for a break of structure.",
+          "I can name the aggressive and the conservative entry this path teaches.",
+        ],
+      },
+      {
+        type: "takeaway",
+        children:
+          "SMC gives names to what price does around resting orders. This path turns each name into a rule you can check, and writes the rule down where sources disagree.",
+      },
+      {
+        type: "section",
+        title: "",
+        paragraphs: [
+          "Next, How price really moves looks inside a candle at the orders behind it, so that liquidity and order blocks make sense as mechanics rather than labels.",
         ],
       },
     ],
@@ -282,9 +336,11 @@ const sections2: LessonSection[] = [
     shortTitle: "Why this lesson",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Every SMC idea assumes something about orders: that they rest at certain prices, that large orders take time to fill, and that price moves when one side runs out. This lesson shows the simple mechanics behind those assumptions, so that later rules make sense instead of sounding like magic.",
+        ],
       },
     ],
   },
@@ -299,9 +355,11 @@ const sections2: LessonSection[] = [
           "The bid is the highest price a buyer is currently willing to pay; the ask is the lowest price a seller is willing to accept. The list of all waiting buy and sell orders at each price is the order book.",
       },
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Orders that wait at a price are passive (limit orders). Orders that trade immediately at the best available price are aggressive (market orders). A trade happens only when an aggressive order meets a passive one: for every buyer there is a seller.",
+        ],
       },
       {
         type: "diagram",
@@ -319,14 +377,12 @@ const sections2: LessonSection[] = [
     shortTitle: "Building a candle",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "A new candle opens at the price where the last one closed. In the illustration, a buyer arrives wanting 20 lots at once. There are only 5 lots for sale at 1.1006, so those fill and price moves to the next level. Then 12 lots fill at 1.1007, and the last 3 fill at 1.1008. Price has risen three levels because sellers at each price ran out.",
-      },
-      {
-        type: "paragraph",
-        children:
           "Later in the same period, larger sell orders arrive and hit the waiting buy orders, pushing price down to 1.1001. When the period ends at 1.1003, the candle records only four numbers: open, high, low and close. Everything in between is summarised.",
+        ],
       },
       {
         type: "takeaway",
@@ -341,14 +397,12 @@ const sections2: LessonSection[] = [
     shortTitle: "Large orders",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "A participant who needs to buy a very large amount faces a problem: if they buy everything at once, they use up every seller at each level and push price far against themselves. Their average price becomes much worse than the price they saw.",
-      },
-      {
-        type: "paragraph",
-        children:
           "The common answer is to fill gradually, often while price moves sideways and enough sellers are available. A sideways range followed by a sharp move away is therefore a place SMC watches: some orders may have been left unfilled there, and price may react if it returns.",
+        ],
       },
       {
         type: "example",
@@ -363,9 +417,11 @@ const sections2: LessonSection[] = [
     shortTitle: "Resting orders",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Traders who bought often put their stop loss just below a recent low, and traders who sold put theirs just above a recent high. Breakout traders place buy orders above highs and sell orders below lows. These habits create clusters of orders in predictable places.",
+        ],
       },
       {
         type: "keyPoint",
@@ -377,9 +433,11 @@ const sections2: LessonSection[] = [
         ],
       },
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Below a clear low the picture is the mirror image. This is why SMC treats obvious highs and lows as liquidity, and why later levels study what price does when it reaches them.",
+        ],
       },
     ],
   },
@@ -388,14 +446,12 @@ const sections2: LessonSection[] = [
     shortTitle: "Balance",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "When buyers and sellers agree on value, price moves sideways and many trades happen in a narrow range. When one side becomes much stronger, price moves quickly through levels where few trades happen. A sharp move like this can leave a visible gap between candles, which SMC calls a fair value gap.",
-      },
-      {
-        type: "paragraph",
-        children:
           "Markets tend to alternate: ranges (balance), expansion (imbalance), and new ranges. Much of SMC is about locating the range a move came from and the gap it left behind.",
+        ],
       },
     ],
   },
@@ -417,17 +473,76 @@ const sections2: LessonSection[] = [
     shortTitle: "Practice",
     blocks: [
       {
-        type: "practice",
-        title: "Check your understanding",
-        prompts: [
+        type: "exercise",
+        prompt:
           "Asks of 4, 6 and 20 lots rest at three rising prices. An aggressive buyer takes 12 lots. At which level does the buying stop?",
+      },
+      {
+        type: "exercise",
+        prompt:
           "Why might a large participant prefer to buy during a sideways range?",
-          "What does an upper wick on a candle tell you?",
+      },
+      {
+        type: "exercise",
+        prompt: "What does an upper wick on a candle tell you?",
+      },
+      {
+        type: "comparisonTable",
+        caption: "Check your answers after trying them",
+        columns: ["Question", "Worked answer", "What it shows"],
+        rows: [
+          [
+            "Where the buying stops",
+            "At the third level: 4 and 6 lots fill at the first two prices, and the last 2 lots fill at the third price.",
+            "Price rises when the resting orders at each level run out.",
+          ],
+          [
+            "Buying in a range",
+            "Enough sellers are available there, so the orders can fill without pushing price far against them.",
+            "Ranges are where large orders can fill without moving price far.",
+          ],
+          [
+            "An upper wick",
+            "Price traded at those higher levels during the period but closed below them; the higher prices were not accepted at the close.",
+            "A wick marks prices that traded but were not accepted at the close.",
+          ],
         ],
-        answers: [
-          "At the third level: 4 and 6 lots fill at the first two prices, and the last 2 lots fill at the third price.",
-          "Enough sellers are available there, so the orders can fill without pushing price far against them.",
-          "Price traded at those higher levels during the period but closed below them; the higher prices were not accepted at the close.",
+      },
+      {
+        type: "section",
+        title: "",
+        paragraphs: [
+          "If an answer differed from yours, go back to the section it came from and try the question again before reading on. Saying the rule aloud, as if explaining it to someone else, is a good test that it has stuck.",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Before moving on",
+    shortTitle: "Final check",
+    blocks: [
+      {
+        type: "keyPoint",
+        checklist: true,
+        title: "Explain these in your own words",
+        points: [
+          "I can explain bids, asks, passive orders and aggressive orders.",
+          "I can describe how an aggressive order moves price level by level.",
+          "I can explain what a candle's open, high, low and close record, and what a wick shows.",
+          "I can explain why large orders are often filled gradually.",
+          "I can name where stop losses and breakout orders tend to gather.",
+        ],
+      },
+      {
+        type: "takeaway",
+        children:
+          "Price moves when aggressive orders use up the resting orders at a price. SMC's zones are places where orders are thought to rest, or to have been left unfilled.",
+      },
+      {
+        type: "section",
+        title: "",
+        paragraphs: [
+          "Next, Risks, myths and a map of the path shows how structure, liquidity, order blocks and fair value gaps fit together on one chart.",
         ],
       },
     ],
@@ -464,9 +579,11 @@ const sections3: LessonSection[] = [
     shortTitle: "Why this lesson",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "The next ten levels each go deep into one idea. Before that, it helps to see how the ideas fit together, so that each new rule has a place to land. This lesson gives you that map, using simplified charts, and ends with the myths and risks to keep in mind throughout.",
+        ],
       },
       {
         type: "keyPoint",
@@ -485,9 +602,11 @@ const sections3: LessonSection[] = [
     shortTitle: "Structure",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "In an uptrend price makes higher highs and higher lows. Each time a candle body closes above the previous high, the trend has continued: this is a break of structure (BOS). The first time a body closes below the low that produced the latest high, the pattern has broken against the trend: this is a change of character (CHoCH).",
+        ],
       },
       {
         type: "diagram",
@@ -511,9 +630,11 @@ const sections3: LessonSection[] = [
     shortTitle: "Liquidity",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Two or more highs at almost the same price are an obvious place for stop losses and breakout orders, so the area just above them holds buy-side liquidity. Equal lows hold sell-side liquidity in the same way. A sweep happens when price trades through that level, triggers the resting orders, and then closes back inside the range. A close beyond the level is a breakout instead.",
+        ],
       },
       {
         type: "diagram",
@@ -537,9 +658,11 @@ const sections3: LessonSection[] = [
     shortTitle: "Order blocks",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "A bullish order block is the last down candle before a strong move up; a bearish order block is the last up candle before a strong move down. Large orders may have been filled there and some may remain, so price often reacts when it returns to that candle.",
+        ],
       },
       {
         type: "diagram",
@@ -567,9 +690,11 @@ const sections3: LessonSection[] = [
     shortTitle: "Fair value gaps",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "A fair value gap is a three-candle pattern. In a bullish gap the middle candle moves up so fast that the high of the first candle and the low of the third candle do not overlap. That range was barely traded, and price often returns to fill part or all of it.",
+        ],
       },
       {
         type: "formula",
@@ -609,9 +734,11 @@ const sections3: LessonSection[] = [
         ],
       },
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "Each level ends with practice on past charts. Treat every rule as an idea to test on a demo account, record the results, and only then decide whether it suits you.",
+        ],
       },
       riskNotice,
     ],
@@ -621,9 +748,11 @@ const sections3: LessonSection[] = [
     shortTitle: "Worked example",
     blocks: [
       {
-        type: "paragraph",
-        children:
+        type: "section",
+        title: "",
+        paragraphs: [
           "The building blocks are most useful in sequence. The example below is bearish; the same steps work in reverse for a buy.",
+        ],
       },
       {
         type: "diagram",
@@ -635,14 +764,14 @@ const sections3: LessonSection[] = [
         height: 680,
       },
       {
-        type: "list",
-        style: "ordered",
-        items: [
-          "Mark liquidity: the equal highs where buy stops are resting.",
-          "Wait for the sweep: a candle trades above them and closes back below.",
-          "Confirm with structure: a body closes below the last swing low (the CHoCH level).",
-          "Find the zone: the last up candle before the drop is the bearish order block.",
-          "Plan the trade: sell on the return to the block, stop above the sweep high, target the next sell-side liquidity.",
+        type: "keyPoint",
+        title: "The five steps, in order",
+        points: [
+          "Step 1: Mark liquidity: the equal highs where buy stops are resting.",
+          "Step 2: Wait for the sweep: a candle trades above them and closes back below.",
+          "Step 3: Confirm with structure: a body closes below the last swing low (the CHoCH level).",
+          "Step 4: Find the zone: the last up candle before the drop is the bearish order block.",
+          "Step 5: Plan the trade: sell on the return to the block, stop above the sweep high, target the next sell-side liquidity.",
         ],
       },
       {
@@ -655,31 +784,61 @@ const sections3: LessonSection[] = [
   },
   {
     title: "Practice and answers",
-    shortTitle: "Practice and answers",
+    shortTitle: "Practice",
     blocks: [
       {
-        type: "practice",
-        title: "Check your understanding",
-        prompts: [
+        type: "exercise",
+        prompt:
           "In the structure chart, why is the first close below the last higher low a CHoCH and not a BOS?",
+      },
+      {
+        type: "exercise",
+        prompt:
           "In the liquidity chart, what would turn the sweep into a breakout?",
+      },
+      {
+        type: "exercise",
+        prompt:
           "Candle 1 high is 1.2710 and candle 3 low is 1.2724. Is there a bullish gap, and how wide is it?",
+      },
+      {
+        type: "comparisonTable",
+        caption: "Check your answers after trying them",
+        columns: ["Question", "Worked answer", "What it shows"],
+        rows: [
+          [
+            "CHoCH or BOS",
+            "It breaks against the uptrend, so it signals a possible change of direction; a BOS breaks in the trend direction.",
+            "The direction of the break, relative to the trend, decides its name.",
+          ],
+          [
+            "Sweep or breakout",
+            "A candle body would have to close above the equal highs and price keep holding above them.",
+            "Acceptance beyond a level separates a breakout from a sweep.",
+          ],
+          [
+            "Measuring the gap",
+            "Yes: 1.2724 is above 1.2710, so the gap runs from 1.2710 to 1.2724, a 14-pip zone.",
+            "A gap is measured from candle 1 high to candle 3 low.",
+          ],
         ],
-        answers: [
-          "It breaks against the uptrend, so it signals a possible change of direction; a BOS breaks in the trend direction.",
-          "A candle body would have to close above the equal highs and price keep holding above them.",
-          "Yes: 1.2724 is above 1.2710, so the gap runs from 1.2710 to 1.2724, a 14-pip zone.",
+      },
+      {
+        type: "section",
+        title: "",
+        paragraphs: [
+          "If an answer differed from yours, go back to the section it came from and try the question again before reading on. Saying the rule aloud, as if explaining it to someone else, is a good test that it has stuck.",
         ],
       },
     ],
   },
   {
     title: "Before moving on",
-    shortTitle: "Before moving on",
+    shortTitle: "Final check",
     blocks: [
       {
         type: "keyPoint",
-        title: "I can explain this without guessing",
+        title: "Explain these in your own words",
         checklist: true,
         points: [
           "I can name the four building blocks and what each describes.",
