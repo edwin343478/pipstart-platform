@@ -147,16 +147,139 @@ const smcOrientationLessons = getPublishedLessons({
   module: "smc-orientation-and-honest-limits",
 });
 
-// SMC levels 1-10 are added with their content (SMC-b onwards); until then they have no courses.
+// SMC-b: a Level 1+ SMC level with one course, one module, its lessons and a level quiz.
+type SmcLevelSpec = {
+  order: number;
+  course: { id: string; title: string; description: string };
+  module: { id: string; title: string; description: string };
+  quiz: { id: string; title: string; objective: string };
+};
+
+function smcLevel(spec: SmcLevelSpec): CurriculumLevel {
+  const levelId = `level-${spec.order}`;
+  const levelHref = `/learn/smc/${levelId}` as const;
+  const courseHref = `${levelHref}/${spec.course.id}` as const;
+  const lessons = getPublishedLessons({
+    learningPath: "smc",
+    level: levelId,
+    course: spec.course.id,
+    module: spec.module.id,
+  });
+  const last = lessons.at(-1);
+  return {
+    href: levelHref,
+    id: levelId,
+    order: spec.order,
+    status: "published",
+    title: `Level ${spec.order}`,
+    courses: [
+      {
+        ...spec.course,
+        href: courseHref,
+        order: 1,
+        status: "published",
+        modules: [
+          {
+            ...spec.module,
+            href: `${courseHref}/${spec.module.id}`,
+            order: 1,
+            status: "published",
+            assessmentRequirements: [
+              {
+                assessmentId: spec.quiz.id,
+                completionPolicy: "any-passed-version",
+              },
+            ],
+            lessons: [
+              ...lessons.map((lesson) => ({
+                estimatedMinutes: lesson.estimatedMinutes,
+                href: lesson.href,
+                id: lesson.id,
+                objectives: lesson.objectives,
+                order: lesson.position,
+                prerequisites: lesson.prerequisites,
+                relatedLessonIds: lesson.relatedLessonIds,
+                relatedTermSlugs: lesson.relatedTermSlugs,
+                status: lesson.status,
+                title: lesson.title,
+                type: "lesson" as const,
+              })),
+              {
+                estimatedMinutes: 12,
+                href: `${levelHref}/quiz`,
+                id: spec.quiz.id,
+                objectives: [spec.quiz.objective],
+                order: lessons.length + 1,
+                prerequisites: last ? [last.id] : [],
+                relatedLessonIds: [],
+                relatedTermSlugs: [],
+                status: "published",
+                title: spec.quiz.title,
+                type: "quiz",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+}
+
+const smcWrittenLevels: CurriculumLevel[] = [
+  smcLevel({
+    order: 1,
+    course: {
+      id: "smc-market-structure",
+      title: "Market Structure",
+      description:
+        "Body closes, valid pullbacks, swing points, trend, breaks of structure and changes of character.",
+    },
+    module: {
+      id: "smc-swings-and-structure",
+      title: "Swings and Structure",
+      description:
+        "Five lessons that build a step-by-step routine for mapping market structure on one timeframe.",
+    },
+    quiz: {
+      id: "smc-structure-quiz",
+      title: "Swings and Structure quiz",
+      objective:
+        "Check body closes, valid pullbacks, swing points, breaks of structure and changes of character.",
+    },
+  }),
+  smcLevel({
+    order: 2,
+    course: {
+      id: "smc-structure-in-depth",
+      title: "Structure in Depth",
+      description:
+        "Internal and external structure, major and minor points, inducement, choppy markets and trendlines.",
+    },
+    module: {
+      id: "smc-internal-structure-and-inducement",
+      title: "Internal Structure and Inducement",
+      description:
+        "Four lessons on the two layers of structure, inducement, and when structure stops being readable.",
+    },
+    quiz: {
+      id: "smc-inducement-quiz",
+      title: "Internal Structure and Inducement quiz",
+      objective:
+        "Check internal and external structure, major and minor points, inducement and when to stand aside.",
+    },
+  }),
+];
+
+// SMC levels 3-10 are added with their content (SMC-c onwards); until then they have no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 10 },
+  { length: 8 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 1}` as const,
-    id: `level-${index + 1}`,
-    order: index + 1,
+    href: `/learn/smc/level-${index + 3}` as const,
+    id: `level-${index + 3}`,
+    order: index + 3,
     status: "published" as const,
-    title: `Level ${index + 1}`,
+    title: `Level ${index + 3}`,
   }),
 );
 
@@ -1719,6 +1842,7 @@ const allLearningPaths: LearningPath[] = [
           },
         ],
       },
+      ...smcWrittenLevels,
       ...smcLaterLevels,
     ],
   },

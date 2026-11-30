@@ -80,7 +80,11 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
     const site = await loadSite(true);
     const path = site.curriculum.getLearningPath("smc");
     expect(path?.levels).toHaveLength(11);
-    expect(site.routing.levelParams()).toEqual([{ level: "level-0" }]);
+    expect(site.routing.levelParams()).toEqual([
+      { level: "level-0" },
+      { level: "level-1" },
+      { level: "level-2" },
+    ]);
 
     const levelPage = site.routing.levelPageContext("level-0");
     expect(levelPage?.lesson.href).toBe("/learn/smc/level-0");
@@ -95,7 +99,9 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
     );
     expect(levelPage?.quizTarget?.href).toBe("/learn/smc/level-0/quiz");
 
-    expect(site.routing.segmentParams()).toEqual([
+    expect(
+      site.routing.segmentParams().filter(({ level }) => level === "level-0"),
+    ).toEqual([
       { level: "level-0", segment: "smc-orientation" },
       { level: "level-0", segment: "quiz" },
       { level: "level-0", segment: "smc-how-price-really-moves" },
@@ -113,12 +119,58 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
     const lessons = site.registry.publishedLessons.filter(
       (lesson) => lesson.learningPath === "smc",
     );
-    expect(lessons).toHaveLength(3);
+    expect(lessons).toHaveLength(12);
     for (const lesson of lessons) {
-      expect(lesson.sections?.length).toBeGreaterThanOrEqual(7);
+      expect(lesson.sections?.length).toBeGreaterThanOrEqual(6);
       for (const block of lesson.blocks)
         if (block.type === "diagram")
           expect(block.src.startsWith("/images/lessons/smc/")).toBe(true);
+    }
+  });
+});
+
+// SMC-b: Levels 1 and 2 follow the Forex Level 1 lesson format.
+describe("SMC-b levels 1 and 2", { timeout: 60_000 }, () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("serves both levels with their lessons and quizzes", async () => {
+    const site = await loadSite(true);
+    for (const [level, count, quizId, questions] of [
+      ["level-1", 5, "smc-structure-quiz", 10],
+      ["level-2", 4, "smc-inducement-quiz", 10],
+    ] as const) {
+      const page = site.routing.levelPageContext(level);
+      expect(page?.lessons).toHaveLength(count);
+      expect(page?.quizTarget?.href).toBe(`/learn/smc/${level}/quiz`);
+      expect(site.routing.resolveSegment(level, "quiz")?.kind).toBe("quiz");
+      expect(
+        site.assessments.getCurrentPublishedAssessment(quizId)?.questions,
+      ).toHaveLength(questions);
+    }
+  });
+
+  it("uses section prose, the Forex practice format and a final checklist", async () => {
+    const site = await loadSite(true);
+    const lessons = site.registry.publishedLessons.filter(
+      (lesson) =>
+        lesson.learningPath === "smc" &&
+        (lesson.level === "level-1" || lesson.level === "level-2"),
+    );
+    expect(lessons).toHaveLength(9);
+    for (const lesson of lessons) {
+      const types = new Set(lesson.blocks.map((block) => block.type));
+      expect(types.has("paragraph")).toBe(false);
+      expect(types.has("list")).toBe(false);
+      expect(types.has("practice")).toBe(false);
+      const sections = lesson.sections ?? [];
+      expect(sections.length).toBeLessThanOrEqual(7);
+      expect(sections.at(-2)?.title).toBe("Practice and answers");
+      expect(sections.at(-1)?.title).toBe("Before moving on");
+      // Fuller sections: every teaching section has at least two blocks.
+      for (const section of sections.slice(0, -2))
+        expect(section.blocks.length).toBeGreaterThanOrEqual(2);
     }
   });
 });
