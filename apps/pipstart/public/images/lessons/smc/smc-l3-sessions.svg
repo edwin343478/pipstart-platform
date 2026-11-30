@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="1520" height="680" role="img" aria-label="Price ranges during the Asian session. At the London open it trades below the Asian low and closes back inside, then rallies through the Asian high towards the previous day's high."><rect width="760" height="340" fill="#ffffff"/><line x1="16" y1="286.2" x2="744" y2="286.2" stroke="#eef1f3"/><line x1="16" y1="236.9" x2="744" y2="236.9" stroke="#eef1f3"/><line x1="16" y1="187.7" x2="744" y2="187.7" stroke="#eef1f3"/><line x1="16" y1="138.5" x2="744" y2="138.5" stroke="#eef1f3"/><line x1="16" y1="89.2" x2="744" y2="89.2" stroke="#eef1f3"/><line x1="16" y1="40.0" x2="744" y2="40.0" stroke="#eef1f3"/><line x1="36.0" y1="34" x2="36.0" y2="310" stroke="#d8dee4" stroke-dasharray="3 3"/><text x="42.0" y="46" text-anchor="start" font-size="10" font-weight="600" fill="#596579" font-family="Inter, Arial, sans-serif">Asia</text>
+<line x1="331.5" y1="34" x2="331.5" y2="310" stroke="#d8dee4" stroke-dasharray="3 3"/><text x="337.5" y="46" text-anchor="start" font-size="10" font-weight="600" fill="#596579" font-family="Inter, Arial, sans-serif">London</text>
+<line x1="595.8" y1="34" x2="595.8" y2="310" stroke="#d8dee4" stroke-dasharray="3 3"/><text x="601.8" y="46" text-anchor="start" font-size="10" font-weight="600" fill="#596579" font-family="Inter, Arial, sans-serif">New York</text>
+<rect x="40.0" y="148.3" width="283.9" height="73.9" fill="#596579" fill-opacity="0.08"/>
+<line x1="40.0" y1="148.3" x2="463.6" y2="148.3" stroke="#596579" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="40.0" y1="222.2" x2="434.1" y2="222.2" stroke="#596579" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="42.0" y="142.3" text-anchor="start" font-size="10" font-weight="600" fill="#596579" font-family="Inter, Arial, sans-serif">Asia high</text>
+<text x="42.0" y="236.2" text-anchor="start" font-size="10" font-weight="600" fill="#596579" font-family="Inter, Arial, sans-serif">Asia low</text>
+<line x1="30" y1="99.1" x2="740" y2="99.1" stroke="#0b1220" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="40" y="93.1" text-anchor="start" font-size="10" font-weight="700" fill="#0b1220" font-family="Inter, Arial, sans-serif">Previous day's high</text>
+<line x1="50.0" y1="163.1" x2="50.0" y2="197.5" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="44.5" y="172.9" width="11" height="14.8" rx="1.5" fill="#0f766e"/>
+<line x1="79.5" y1="148.3" x2="79.5" y2="182.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="74.0" y="158.2" width="11" height="14.7" rx="1.5" fill="#0f766e"/>
+<line x1="109.1" y1="148.3" x2="109.1" y2="192.6" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="103.6" y="158.2" width="11" height="24.6" rx="1.5" fill="#c4320a"/>
+<line x1="138.6" y1="172.9" x2="138.6" y2="217.2" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="133.1" y="182.8" width="11" height="24.6" rx="1.5" fill="#c4320a"/>
+<line x1="168.2" y1="175.4" x2="168.2" y2="217.2" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="162.7" y="185.2" width="11" height="22.2" rx="1.5" fill="#0f766e"/>
+<line x1="197.7" y1="153.2" x2="197.7" y2="195.1" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="192.2" y="163.1" width="11" height="22.1" rx="1.5" fill="#0f766e"/>
+<line x1="227.3" y1="153.2" x2="227.3" y2="197.5" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="221.8" y="163.1" width="11" height="24.6" rx="1.5" fill="#c4320a"/>
+<line x1="256.8" y1="177.8" x2="256.8" y2="222.2" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="251.3" y="187.7" width="11" height="24.6" rx="1.5" fill="#c4320a"/>
+<line x1="286.4" y1="185.2" x2="286.4" y2="222.2" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="280.9" y="195.1" width="11" height="17.2" rx="1.5" fill="#0f766e"/>
+<line x1="315.9" y1="168.0" x2="315.9" y2="204.9" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="310.4" y="177.8" width="11" height="17.3" rx="1.5" fill="#0f766e"/>
+<line x1="345.5" y1="168.0" x2="345.5" y2="207.4" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="340.0" y="177.8" width="11" height="19.7" rx="1.5" fill="#c4320a"/>
+<line x1="375.0" y1="191.6" x2="375.0" y2="241.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="369.5" y="195.6" width="11" height="1.9" rx="1.5" fill="#0f766e"/>
+<line x1="404.5" y1="166.3" x2="404.5" y2="205.4" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="399.0" y="176.2" width="11" height="19.4" rx="1.5" fill="#0f766e"/>
+<line x1="434.1" y1="147.0" x2="434.1" y2="186.0" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="428.6" y="156.9" width="11" height="19.3" rx="1.5" fill="#0f766e"/>
+<line x1="463.6" y1="127.6" x2="463.6" y2="166.7" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="458.1" y="137.5" width="11" height="19.4" rx="1.5" fill="#0f766e"/>
+<line x1="493.2" y1="108.2" x2="493.2" y2="147.3" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="487.7" y="118.1" width="11" height="19.4" rx="1.5" fill="#0f766e"/>
+<line x1="522.7" y1="88.9" x2="522.7" y2="127.9" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="517.2" y="98.8" width="11" height="19.3" rx="1.5" fill="#0f766e"/>
+<line x1="552.3" y1="69.5" x2="552.3" y2="108.6" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="546.8" y="79.4" width="11" height="19.4" rx="1.5" fill="#0f766e"/>
+<line x1="581.8" y1="69.5" x2="581.8" y2="104.0" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="576.3" y="79.4" width="11" height="14.8" rx="1.5" fill="#c4320a"/>
+<line x1="611.4" y1="84.3" x2="611.4" y2="118.8" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="605.9" y="94.2" width="11" height="14.7" rx="1.5" fill="#c4320a"/>
+<line x1="640.9" y1="84.3" x2="640.9" y2="118.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="635.4" y="94.2" width="11" height="14.7" rx="1.5" fill="#0f766e"/>
+<line x1="670.5" y1="69.5" x2="670.5" y2="104.0" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="665.0" y="79.4" width="11" height="14.8" rx="1.5" fill="#0f766e"/>
+<line x1="700.0" y1="54.8" x2="700.0" y2="89.2" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="694.5" y="64.6" width="11" height="14.8" rx="1.5" fill="#0f766e"/>
+<rect x="313.7" y="253.8" width="181.6" height="20" rx="6" fill="#c4320a"/><text x="404.5" y="267.8" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Inter, Arial, sans-serif">London sweeps the Asia low</text><text x="740" y="330" text-anchor="end" font-size="10" font-weight="500" fill="#596579" font-family="Inter, Arial, sans-serif">Illustration, not real market data</text></svg>

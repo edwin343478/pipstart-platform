@@ -84,6 +84,7 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
       { level: "level-0" },
       { level: "level-1" },
       { level: "level-2" },
+      { level: "level-3" },
     ]);
 
     const levelPage = site.routing.levelPageContext("level-0");
@@ -119,7 +120,7 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
     const lessons = site.registry.publishedLessons.filter(
       (lesson) => lesson.learningPath === "smc",
     );
-    expect(lessons).toHaveLength(12);
+    expect(lessons).toHaveLength(18);
     for (const lesson of lessons) {
       expect(lesson.sections?.length).toBeGreaterThanOrEqual(6);
       for (const block of lesson.blocks)
@@ -129,8 +130,8 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
   });
 });
 
-// SMC-b: Levels 1 and 2 follow the Forex Level 1 lesson format.
-describe("SMC-b levels 1 and 2", { timeout: 60_000 }, () => {
+// SMC-b onwards: written levels follow the Forex Level 1 lesson format.
+describe("SMC levels 1 onwards", { timeout: 60_000 }, () => {
   afterEach(() => {
     vi.unstubAllEnvs();
   });
@@ -140,6 +141,7 @@ describe("SMC-b levels 1 and 2", { timeout: 60_000 }, () => {
     for (const [level, count, quizId, questions] of [
       ["level-1", 5, "smc-structure-quiz", 10],
       ["level-2", 4, "smc-inducement-quiz", 10],
+      ["level-3", 6, "smc-liquidity-quiz", 10],
     ] as const) {
       const page = site.routing.levelPageContext(level);
       expect(page?.lessons).toHaveLength(count);
@@ -153,12 +155,11 @@ describe("SMC-b levels 1 and 2", { timeout: 60_000 }, () => {
 
   it("uses section prose, the Forex practice format and a final checklist", async () => {
     const site = await loadSite(true);
+    // Every written level from Level 1 on uses this format.
     const lessons = site.registry.publishedLessons.filter(
-      (lesson) =>
-        lesson.learningPath === "smc" &&
-        (lesson.level === "level-1" || lesson.level === "level-2"),
+      (lesson) => lesson.learningPath === "smc" && lesson.level !== "level-0",
     );
-    expect(lessons).toHaveLength(9);
+    expect(lessons).toHaveLength(15);
     for (const lesson of lessons) {
       const types = new Set(lesson.blocks.map((block) => block.type));
       expect(types.has("paragraph")).toBe(false);

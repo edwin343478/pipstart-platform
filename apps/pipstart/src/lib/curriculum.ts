@@ -268,18 +268,39 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check internal and external structure, major and minor points, inducement and when to stand aside.",
     },
   }),
+  smcLevel({
+    order: 3,
+    course: {
+      id: "smc-liquidity",
+      title: "Liquidity",
+      description:
+        "Where resting orders gather, engineered liquidity, internal and external range liquidity, sweeps and runs.",
+    },
+    module: {
+      id: "smc-where-orders-rest",
+      title: "Where Orders Rest",
+      description:
+        "Six lessons on finding, ranking and mapping liquidity, and telling a sweep from a run.",
+    },
+    quiz: {
+      id: "smc-liquidity-quiz",
+      title: "Liquidity quiz",
+      objective:
+        "Check buy-side and sell-side liquidity, where it rests, engineered and range liquidity, and sweeps and runs.",
+    },
+  }),
 ];
 
-// SMC levels 3-10 are added with their content (SMC-c onwards); until then they have no courses.
+// SMC levels 4-10 are added with their content (SMC-d onwards); until then they have no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 8 },
+  { length: 7 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 3}` as const,
-    id: `level-${index + 3}`,
-    order: index + 3,
+    href: `/learn/smc/level-${index + 4}` as const,
+    id: `level-${index + 4}`,
+    order: index + 4,
     status: "published" as const,
-    title: `Level ${index + 3}`,
+    title: `Level ${index + 4}`,
   }),
 );
 
