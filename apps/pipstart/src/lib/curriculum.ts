@@ -373,18 +373,39 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check dealing ranges, equilibrium, premium and discount, PD array ranking and the OTE zone.",
     },
   }),
+  smcLevel({
+    order: 8,
+    course: {
+      id: "smc-bias-and-top-down",
+      title: "Bias and Top-Down Analysis",
+      description:
+        "Daily bias and the Power of Three, context, timeframe pairs, session windows and a weekly outlook routine.",
+    },
+    module: {
+      id: "smc-reading-the-bigger-picture",
+      title: "Reading the Bigger Picture",
+      description:
+        "Five lessons on choosing direction and timing before looking for an entry.",
+    },
+    quiz: {
+      id: "smc-bias-quiz",
+      title: "Reading the Bigger Picture quiz",
+      objective:
+        "Check daily bias, context, top-down handover, session windows and the weekly outlook.",
+    },
+  }),
 ];
 
-// SMC levels 8-10 are added with their content (SMC-h onwards); until then they have no courses.
+// SMC levels 9-10 are added with their content (SMC-i onwards); until then they have no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 3 },
+  { length: 2 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 8}` as const,
-    id: `level-${index + 8}`,
-    order: index + 8,
+    href: `/learn/smc/level-${index + 9}` as const,
+    id: `level-${index + 9}`,
+    order: index + 9,
     status: "published" as const,
-    title: `Level ${index + 8}`,
+    title: `Level ${index + 9}`,
   }),
 );
 

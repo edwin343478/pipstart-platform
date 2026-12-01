@@ -89,6 +89,7 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
       { level: "level-5" },
       { level: "level-6" },
       { level: "level-7" },
+      { level: "level-8" },
     ]);
 
     const levelPage = site.routing.levelPageContext("level-0");
@@ -124,7 +125,7 @@ describe("SMC-a path", { timeout: 60_000 }, () => {
     const lessons = site.registry.publishedLessons.filter(
       (lesson) => lesson.learningPath === "smc",
     );
-    expect(lessons).toHaveLength(34);
+    expect(lessons).toHaveLength(39);
     for (const lesson of lessons) {
       expect(lesson.sections?.length).toBeGreaterThanOrEqual(6);
       for (const block of lesson.blocks)
@@ -150,6 +151,7 @@ describe("SMC levels 1 onwards", { timeout: 60_000 }, () => {
       ["level-5", 5, "smc-order-block-quiz", 10],
       ["level-6", 4, "smc-pd-array-quiz", 10],
       ["level-7", 3, "smc-dealing-range-quiz", 10],
+      ["level-8", 5, "smc-bias-quiz", 10],
     ] as const) {
       const page = site.routing.levelPageContext(level);
       expect(page?.lessons).toHaveLength(count);
@@ -167,7 +169,7 @@ describe("SMC levels 1 onwards", { timeout: 60_000 }, () => {
     const lessons = site.registry.publishedLessons.filter(
       (lesson) => lesson.learningPath === "smc" && lesson.level !== "level-0",
     );
-    expect(lessons).toHaveLength(31);
+    expect(lessons).toHaveLength(36);
     for (const lesson of lessons) {
       const types = new Set(lesson.blocks.map((block) => block.type));
       expect(types.has("paragraph")).toBe(false);
