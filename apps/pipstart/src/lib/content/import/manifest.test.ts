@@ -12,7 +12,7 @@ describe("M22 MP05a import manifest", () => {
       lesson: count("lesson"),
       quiz: count("quiz"),
       analysis: count("analysis"),
-    }).toEqual({ course: 22, module: 22, lesson: 89, quiz: 21, analysis: 6 });
+    }).toEqual({ course: 33, module: 33, lesson: 139, quiz: 32, analysis: 6 });
     const position = new Map(items.map((item) => [item.id, item.seq]));
     for (const item of items) {
       if (item.parentId)

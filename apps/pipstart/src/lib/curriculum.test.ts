@@ -10,7 +10,7 @@ import {
 } from "./curriculum";
 
 describe("published curriculum hierarchy", () => {
-  it("publishes the approved Forex and Crypto hierarchy", () => {
+  it("publishes the approved Forex, Crypto and SMC hierarchy", () => {
     expect(
       learningPaths.map((path) => ({
         courses: path.levels.flatMap((level) =>
@@ -64,6 +64,35 @@ describe("published curriculum hierarchy", () => {
           "crypto-advanced-and-graduation",
         ],
         id: "crypto",
+        levels: [
+          "level-0",
+          "level-1",
+          "level-2",
+          "level-3",
+          "level-4",
+          "level-5",
+          "level-6",
+          "level-7",
+          "level-8",
+          "level-9",
+          "level-10",
+        ],
+      },
+      {
+        courses: [
+          "smc-orientation",
+          "smc-market-structure",
+          "smc-structure-in-depth",
+          "smc-liquidity",
+          "smc-imbalance",
+          "smc-order-blocks",
+          "smc-pd-arrays",
+          "smc-dealing-ranges",
+          "smc-bias-and-top-down",
+          "smc-entry-models",
+          "smc-risk-and-plan",
+        ],
+        id: "smc",
         levels: [
           "level-0",
           "level-1",

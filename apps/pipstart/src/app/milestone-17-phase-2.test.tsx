@@ -135,12 +135,15 @@ describe("M17 Phase 2 published-source integration", () => {
       );
     expect(
       byKey(
-        publishedLessons.map((l) => ({
-          path: l.learningPath,
-          id: l.id,
-          href: l.href,
-          readingKey: readingStorageKey(l.id, l.sections || []),
-        })),
+        // The SMC path launched after this baseline; smc-path.test.ts pins its lessons.
+        publishedLessons
+          .filter((l) => l.learningPath !== "smc")
+          .map((l) => ({
+            path: l.learningPath,
+            id: l.id,
+            href: l.href,
+            readingKey: readingStorageKey(l.id, l.sections || []),
+          })),
       ),
     ).toEqual(byKey(draft.preservationBaseline));
   });

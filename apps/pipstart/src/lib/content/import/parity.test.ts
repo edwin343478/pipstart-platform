@@ -167,7 +167,8 @@ describe("M22 MP05b shadow-read parity with today's site", async () => {
           : [],
       ),
     );
-    expect(assets.size).toBe(110);
+    // 110 Forex and Crypto images, plus 61 SMC charts from launch.
+    expect(assets.size).toBe(171);
     const publicDir = resolve(__dirname, "../../../../public");
     for (const src of assets)
       expect(existsSync(publicDir + src), src).toBe(true);

@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assessmentRegistry } from "../assessment-registry";
+import { publishedLessons } from "../../content/lesson-registry";
 
 // The production build scan (scripts/verify-public-bundles.mjs) cannot import TypeScript,
 // so it reads these markers. This test keeps them identical to the private quiz data.
@@ -11,10 +12,35 @@ const file = resolve(
   "../../../scripts/m22-private-content-markers.json",
 );
 
-// The longest leading run of characters that HTML and RSC payloads never escape.
-function marker(text: string) {
-  const run = /^[A-Za-z0-9 ,.;:()-]+/.exec(text)?.[0].trimEnd() ?? "";
-  return run.length >= 24 ? run.slice(0, 60).trimEnd() : undefined;
+// Lessons and quiz choices may legitimately repeat part of an explanation.
+// Select a marker unique to private feedback, using characters HTML/RSC never escape.
+const publicContent = JSON.stringify({
+  lessons: publishedLessons,
+  questions: assessmentRegistry.flatMap((quiz) =>
+    quiz.questions.map(({ prompt, choices }) => ({ prompt, choices })),
+  ),
+});
+
+function marker(text: string, publicText = publicContent) {
+  // A fully public explanation cannot identify a leak; answer-key checks still apply.
+  if (publicText.includes(text)) return undefined;
+  const runs = text.match(/[A-Za-z0-9 ,.;:()-]+/g) ?? [];
+  let usable = false;
+  for (const run of runs) {
+    if (run.trim().length < 24) continue;
+    usable = true;
+    const length = Math.min(60, run.trim().length);
+    for (let offset = 0; offset <= run.length - length; offset++) {
+      const candidate = run.slice(offset, offset + length).trim();
+      if (candidate.length >= 24 && !publicText.includes(candidate))
+        return candidate;
+    }
+  }
+  if (usable)
+    throw new Error(
+      `Quiz explanation needs distinct private feedback: ${text}`,
+    );
+  return undefined;
 }
 
 function expected() {
@@ -34,6 +60,21 @@ function expected() {
 }
 
 describe("M22 MP04b private content markers", () => {
+  it("selects private feedback beyond a shared public prefix", () => {
+    const shared = "A definition already taught in the public lesson. ";
+    const text =
+      shared + "This feedback explains why the other choices are wrong.";
+    const selected = marker(text, shared);
+    expect(selected).toBeDefined();
+    expect(text).toContain(selected!);
+    expect(shared).not.toContain(selected!);
+  });
+
+  it("does not treat an entirely public explanation as a leak marker", () => {
+    const text = "This explanation is already visible in the public lesson.";
+    expect(marker(text, text)).toBeUndefined();
+  });
+
   it("match every quiz explanation in code", () => {
     const want = expected();
     if (process.env.M22_WRITE_CONTENT_MARKERS === "1")

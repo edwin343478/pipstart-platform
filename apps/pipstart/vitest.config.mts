@@ -14,5 +14,8 @@ export default defineConfig({
   plugins: [mdx()],
   test: {
     environment: "node",
+    // Launch: tests run the site as production does, with the SMC path switched on.
+    // smc-path.test.ts still checks the switched-off behaviour on its own.
+    env: { PIPSTART_SMC_ENABLED: "true" },
   },
 });
