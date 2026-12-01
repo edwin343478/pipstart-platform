@@ -28,6 +28,7 @@ import { smcLiquidityQuizV1 } from "./smc-liquidity-assessment";
 import { smcOrderBlockQuizV1 } from "./smc-order-block-assessment";
 import { smcOrientationQuizV1 } from "./smc-orientation-assessment";
 import { smcPdArrayQuizV1 } from "./smc-pd-array-assessment";
+import { smcRiskPlanQuizV1 } from "./smc-risk-plan-assessment";
 import {
   smcInducementQuizV1,
   smcStructureQuizV1,
@@ -203,6 +204,7 @@ const codeAssessmentRegistry: readonly AssessmentDefinition[] = [
   smcDealingRangeQuizV1,
   smcBiasQuizV1,
   smcEntryQuizV1,
+  smcRiskPlanQuizV1,
 ].filter((quiz) => learningPathVisible(quiz.learningPath));
 
 // MP05c-2: under the snapshot source, an approved store quiz replaces the code definition with

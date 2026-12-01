@@ -415,20 +415,28 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check entry types, the four entry models, confirmation candles and pre-trade filters.",
     },
   }),
-];
-
-// SMC level 10 is added with its content (SMC-j); until then it has no courses.
-const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 1 },
-  (_, index) => ({
-    courses: [],
-    href: `/learn/smc/level-${index + 10}` as const,
-    id: `level-${index + 10}`,
-    order: index + 10,
-    status: "published" as const,
-    title: `Level ${index + 10}`,
+  smcLevel({
+    order: 10,
+    course: {
+      id: "smc-risk-and-plan",
+      title: "Risk, Trade Management, Plan and Testing",
+      description:
+        "Stop placement and position size, targets and reward for risk, a written trading plan, backtesting and journaling.",
+    },
+    module: {
+      id: "smc-managing-and-testing",
+      title: "Managing and Testing Trades",
+      description:
+        "Five lessons on managing risk, writing a plan and testing it honestly.",
+    },
+    quiz: {
+      id: "smc-risk-plan-quiz",
+      title: "Managing and Testing Trades quiz",
+      objective:
+        "Check stops and position size, targets and R, the trading plan, backtesting and expectancy.",
+    },
   }),
-);
+];
 
 const allLearningPaths: LearningPath[] = [
   {
@@ -1990,7 +1998,6 @@ const allLearningPaths: LearningPath[] = [
         ],
       },
       ...smcWrittenLevels,
-      ...smcLaterLevels,
     ],
   },
 ];
