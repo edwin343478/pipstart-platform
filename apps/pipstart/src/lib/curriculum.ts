@@ -289,18 +289,39 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check buy-side and sell-side liquidity, where it rests, engineered and range liquidity, and sweeps and runs.",
     },
   }),
+  smcLevel({
+    order: 4,
+    course: {
+      id: "smc-imbalance",
+      title: "Imbalance and Fair Value Gaps",
+      description:
+        "The three-candle rule, the gap midpoint, inverse gaps, liquidity voids and which gaps hold.",
+    },
+    module: {
+      id: "smc-gaps-and-voids",
+      title: "Gaps and Voids",
+      description:
+        "Four lessons on finding, measuring and filtering fair value gaps and liquidity voids.",
+    },
+    quiz: {
+      id: "smc-imbalance-quiz",
+      title: "Gaps and Voids quiz",
+      objective:
+        "Check the three-candle rule, midpoints, inverse gaps, voids and the filters for gaps.",
+    },
+  }),
 ];
 
-// SMC levels 4-10 are added with their content (SMC-d onwards); until then they have no courses.
+// SMC levels 5-10 are added with their content (SMC-e onwards); until then they have no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 7 },
+  { length: 6 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 4}` as const,
-    id: `level-${index + 4}`,
-    order: index + 4,
+    href: `/learn/smc/level-${index + 5}` as const,
+    id: `level-${index + 5}`,
+    order: index + 5,
     status: "published" as const,
-    title: `Level ${index + 4}`,
+    title: `Level ${index + 5}`,
   }),
 );
 
