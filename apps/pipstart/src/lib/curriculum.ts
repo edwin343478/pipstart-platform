@@ -394,18 +394,39 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check daily bias, context, top-down handover, session windows and the weekly outlook.",
     },
   }),
+  smcLevel({
+    order: 9,
+    course: {
+      id: "smc-entry-models",
+      title: "Entry Models",
+      description:
+        "Aggressive and conservative entries, the inducement sweep, decisional POI, liquidity sweep and extreme POI models, and pre-trade filters.",
+    },
+    module: {
+      id: "smc-ways-into-a-trade",
+      title: "Ways Into a Trade",
+      description:
+        "Six lessons on the places in a range where entries happen and the checks before taking them.",
+    },
+    quiz: {
+      id: "smc-entry-quiz",
+      title: "Ways Into a Trade quiz",
+      objective:
+        "Check entry types, the four entry models, confirmation candles and pre-trade filters.",
+    },
+  }),
 ];
 
-// SMC levels 9-10 are added with their content (SMC-i onwards); until then they have no courses.
+// SMC level 10 is added with its content (SMC-j); until then it has no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 2 },
+  { length: 1 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 9}` as const,
-    id: `level-${index + 9}`,
-    order: index + 9,
+    href: `/learn/smc/level-${index + 10}` as const,
+    id: `level-${index + 10}`,
+    order: index + 10,
     status: "published" as const,
-    title: `Level ${index + 9}`,
+    title: `Level ${index + 10}`,
   }),
 );
 
