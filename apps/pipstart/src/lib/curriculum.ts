@@ -310,18 +310,39 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check the three-candle rule, midpoints, inverse gaps, voids and the filters for gaps.",
     },
   }),
+  smcLevel({
+    order: 5,
+    course: {
+      id: "smc-order-blocks",
+      title: "Order Flow and Order Blocks",
+      description:
+        "Order flow and order blocks, the conditions of a valid order block, choosing POIs, mitigation and refinement.",
+    },
+    module: {
+      id: "smc-zones-where-moves-start",
+      title: "Zones Where Moves Start",
+      description:
+        "Five lessons on finding, validating, choosing and refining the zones where moves start.",
+    },
+    quiz: {
+      id: "smc-order-block-quiz",
+      title: "Order Flow and Order Blocks quiz",
+      objective:
+        "Check order flow and order blocks, valid order blocks, extreme and decisional POIs, mitigation and refinement.",
+    },
+  }),
 ];
 
-// SMC levels 5-10 are added with their content (SMC-e onwards); until then they have no courses.
+// SMC levels 6-10 are added with their content (SMC-f onwards); until then they have no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 6 },
+  { length: 5 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 5}` as const,
-    id: `level-${index + 5}`,
-    order: index + 5,
+    href: `/learn/smc/level-${index + 6}` as const,
+    id: `level-${index + 6}`,
+    order: index + 6,
     status: "published" as const,
-    title: `Level ${index + 5}`,
+    title: `Level ${index + 6}`,
   }),
 );
 

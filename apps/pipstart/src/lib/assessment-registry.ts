@@ -22,6 +22,7 @@ import { technicalToolFoundationsQuizV1 } from "./technical-tool-foundations-ass
 import { brokerFoundationsQuizV1 } from "./broker-foundations-assessment";
 import { smcImbalanceQuizV1 } from "./smc-imbalance-assessment";
 import { smcLiquidityQuizV1 } from "./smc-liquidity-assessment";
+import { smcOrderBlockQuizV1 } from "./smc-order-block-assessment";
 import { smcOrientationQuizV1 } from "./smc-orientation-assessment";
 import {
   smcInducementQuizV1,
@@ -193,6 +194,7 @@ const codeAssessmentRegistry: readonly AssessmentDefinition[] = [
   smcInducementQuizV1,
   smcLiquidityQuizV1,
   smcImbalanceQuizV1,
+  smcOrderBlockQuizV1,
 ].filter((quiz) => learningPathVisible(quiz.learningPath));
 
 // MP05c-2: under the snapshot source, an approved store quiz replaces the code definition with
