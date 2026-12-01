@@ -20,6 +20,7 @@ import { smcLevel2Lessons } from "./lessons/smc/level-2-lessons";
 import { smcLevel3Lessons } from "./lessons/smc/level-3-lessons";
 import { smcLevel4Lessons } from "./lessons/smc/level-4-lessons";
 import { smcLevel5Lessons } from "./lessons/smc/level-5-lessons";
+import { smcLevel6Lessons } from "./lessons/smc/level-6-lessons";
 import { learningPathVisible } from "../lib/learning-path-visibility";
 
 import { relationshipsThatCanChangeSections } from "./lessons/forex/relationships-that-can-change-sections";
@@ -410,6 +411,7 @@ const allLessonDocuments = [
   ...smcLevel3Lessons,
   ...smcLevel4Lessons,
   ...smcLevel5Lessons,
+  ...smcLevel6Lessons,
 ];
 
 export { buildLessonHref };

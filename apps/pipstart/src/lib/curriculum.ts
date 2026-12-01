@@ -331,18 +331,39 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check order flow and order blocks, valid order blocks, extreme and decisional POIs, mitigation and refinement.",
     },
   }),
+  smcLevel({
+    order: 6,
+    course: {
+      id: "smc-pd-arrays",
+      title: "Other PD Arrays, and Supply and Demand",
+      description:
+        "Breaker blocks, mitigation blocks, rejection blocks, and supply and demand zones with their flips.",
+    },
+    module: {
+      id: "smc-breakers-and-zones",
+      title: "Breakers and Zones",
+      description:
+        "Four lessons on the zones that flip, the zones made of wicks, and the bases strong moves start from.",
+    },
+    quiz: {
+      id: "smc-pd-array-quiz",
+      title: "Breakers and Zones quiz",
+      objective:
+        "Check breaker, mitigation and rejection blocks, supply and demand zones, and flips.",
+    },
+  }),
 ];
 
-// SMC levels 6-10 are added with their content (SMC-f onwards); until then they have no courses.
+// SMC levels 7-10 are added with their content (SMC-g onwards); until then they have no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 5 },
+  { length: 4 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 6}` as const,
-    id: `level-${index + 6}`,
-    order: index + 6,
+    href: `/learn/smc/level-${index + 7}` as const,
+    id: `level-${index + 7}`,
+    order: index + 7,
     status: "published" as const,
-    title: `Level ${index + 6}`,
+    title: `Level ${index + 7}`,
   }),
 );
 
