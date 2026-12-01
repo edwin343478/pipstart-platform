@@ -352,18 +352,39 @@ const smcWrittenLevels: CurriculumLevel[] = [
         "Check breaker, mitigation and rejection blocks, supply and demand zones, and flips.",
     },
   }),
+  smcLevel({
+    order: 7,
+    course: {
+      id: "smc-dealing-ranges",
+      title: "Dealing Ranges, Premium and Discount",
+      description:
+        "Drawing the dealing range, premium and discount, ranking PD arrays and the optimal trade entry zone.",
+    },
+    module: {
+      id: "smc-ranges-and-price-levels",
+      title: "Ranges and Price Levels",
+      description:
+        "Three lessons on framing a move and choosing where in it to act.",
+    },
+    quiz: {
+      id: "smc-dealing-range-quiz",
+      title: "Ranges and Price Levels quiz",
+      objective:
+        "Check dealing ranges, equilibrium, premium and discount, PD array ranking and the OTE zone.",
+    },
+  }),
 ];
 
-// SMC levels 7-10 are added with their content (SMC-g onwards); until then they have no courses.
+// SMC levels 8-10 are added with their content (SMC-h onwards); until then they have no courses.
 const smcLaterLevels: CurriculumLevel[] = Array.from(
-  { length: 4 },
+  { length: 3 },
   (_, index) => ({
     courses: [],
-    href: `/learn/smc/level-${index + 7}` as const,
-    id: `level-${index + 7}`,
-    order: index + 7,
+    href: `/learn/smc/level-${index + 8}` as const,
+    id: `level-${index + 8}`,
+    order: index + 8,
     status: "published" as const,
-    title: `Level ${index + 7}`,
+    title: `Level ${index + 8}`,
   }),
 );
 

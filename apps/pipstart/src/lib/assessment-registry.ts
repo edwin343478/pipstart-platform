@@ -20,6 +20,7 @@ import { riskManagementFoundationsQuizV1 } from "./risk-management-foundations-a
 import { chartFoundationsQuizV1 } from "./chart-foundations-assessment";
 import { technicalToolFoundationsQuizV1 } from "./technical-tool-foundations-assessment";
 import { brokerFoundationsQuizV1 } from "./broker-foundations-assessment";
+import { smcDealingRangeQuizV1 } from "./smc-dealing-range-assessment";
 import { smcImbalanceQuizV1 } from "./smc-imbalance-assessment";
 import { smcLiquidityQuizV1 } from "./smc-liquidity-assessment";
 import { smcOrderBlockQuizV1 } from "./smc-order-block-assessment";
@@ -197,6 +198,7 @@ const codeAssessmentRegistry: readonly AssessmentDefinition[] = [
   smcImbalanceQuizV1,
   smcOrderBlockQuizV1,
   smcPdArrayQuizV1,
+  smcDealingRangeQuizV1,
 ].filter((quiz) => learningPathVisible(quiz.learningPath));
 
 // MP05c-2: under the snapshot source, an approved store quiz replaces the code definition with

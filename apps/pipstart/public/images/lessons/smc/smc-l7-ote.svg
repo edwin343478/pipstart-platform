@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="1520" height="680" role="img" aria-label="A bullish range with the 50%, 62%, 70.5% and 79% retracement levels drawn. The band from 62% to 79% is shaded as the OTE zone, with an order block inside it. Price pulls back into the band, reacts at the order block and rallies to the range high."><rect width="760" height="340" fill="#ffffff"/><line x1="16" y1="292.5" x2="744" y2="292.5" stroke="#eef1f3"/><line x1="16" y1="275.2" x2="744" y2="275.2" stroke="#eef1f3"/><line x1="16" y1="257.9" x2="744" y2="257.9" stroke="#eef1f3"/><line x1="16" y1="240.6" x2="744" y2="240.6" stroke="#eef1f3"/><line x1="16" y1="223.4" x2="744" y2="223.4" stroke="#eef1f3"/><line x1="16" y1="206.1" x2="744" y2="206.1" stroke="#eef1f3"/><line x1="16" y1="188.8" x2="744" y2="188.8" stroke="#eef1f3"/><line x1="16" y1="171.5" x2="744" y2="171.5" stroke="#eef1f3"/><line x1="16" y1="154.2" x2="744" y2="154.2" stroke="#eef1f3"/><line x1="16" y1="136.9" x2="744" y2="136.9" stroke="#eef1f3"/><line x1="16" y1="119.6" x2="744" y2="119.6" stroke="#eef1f3"/><line x1="16" y1="102.3" x2="744" y2="102.3" stroke="#eef1f3"/><line x1="16" y1="85.0" x2="744" y2="85.0" stroke="#eef1f3"/><line x1="16" y1="67.7" x2="744" y2="67.7" stroke="#eef1f3"/><line x1="16" y1="50.4" x2="744" y2="50.4" stroke="#eef1f3"/><rect x="30" y="197.2" width="710" height="36.5" fill="#f59e0b" fill-opacity="0.16"/>
+<rect x="211.0" y="197.4" width="479.0" height="19.0" fill="#0f766e" fill-opacity="0.25"/>
+<line x1="30" y1="64.2" x2="740" y2="64.2" stroke="#0b1220" stroke-width="1.2" stroke-dasharray="6 5"/>
+<line x1="30" y1="278.7" x2="740" y2="278.7" stroke="#0b1220" stroke-width="1.2" stroke-dasharray="6 5"/>
+<line x1="30" y1="171.5" x2="740" y2="171.5" stroke="#92400e" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="30" y1="197.2" x2="740" y2="197.2" stroke="#92400e" stroke-width="1.1" stroke-dasharray="2 3"/>
+<text x="736" y="201.2" text-anchor="end" font-size="10" font-weight="700" fill="#92400e" font-family="Inter, Arial, sans-serif">62%</text>
+<line x1="30" y1="215.4" x2="740" y2="215.4" stroke="#92400e" stroke-width="1.1" stroke-dasharray="2 3"/>
+<text x="736" y="219.4" text-anchor="end" font-size="10" font-weight="700" fill="#92400e" font-family="Inter, Arial, sans-serif">70.5%</text>
+<line x1="30" y1="233.7" x2="740" y2="233.7" stroke="#92400e" stroke-width="1.1" stroke-dasharray="2 3"/>
+<text x="736" y="237.7" text-anchor="end" font-size="10" font-weight="700" fill="#92400e" font-family="Inter, Arial, sans-serif">79%</text>
+<line x1="60.0" y1="254.5" x2="60.0" y2="278.7" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="53.0" y="257.9" width="14" height="17.3" rx="1.5" fill="#c4320a"/>
+<line x1="86.7" y1="250.2" x2="86.7" y2="278.7" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="79.7" y="253.6" width="14" height="21.6" rx="1.5" fill="#0f766e"/>
+<line x1="113.3" y1="228.5" x2="113.3" y2="257.1" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="106.3" y="232.0" width="14" height="21.6" rx="1.5" fill="#0f766e"/>
+<line x1="140.0" y1="206.9" x2="140.0" y2="235.5" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="133.0" y="210.4" width="14" height="21.6" rx="1.5" fill="#0f766e"/>
+<line x1="166.7" y1="185.3" x2="166.7" y2="213.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="159.7" y="188.8" width="14" height="21.6" rx="1.5" fill="#0f766e"/>
+<line x1="193.3" y1="185.3" x2="193.3" y2="204.3" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="186.3" y="188.8" width="14" height="12.1" rx="1.5" fill="#c4320a"/>
+<line x1="220.0" y1="197.4" x2="220.0" y2="216.4" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="213.0" y="200.9" width="14" height="12.1" rx="1.5" fill="#c4320a"/>
+<line x1="246.7" y1="180.5" x2="246.7" y2="216.4" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="239.7" y="183.9" width="14" height="29.1" rx="1.5" fill="#0f766e"/>
+<line x1="273.3" y1="151.4" x2="273.3" y2="187.4" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="266.3" y="154.9" width="14" height="29.0" rx="1.5" fill="#0f766e"/>
+<line x1="300.0" y1="122.3" x2="300.0" y2="158.3" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="293.0" y="125.8" width="14" height="29.1" rx="1.5" fill="#0f766e"/>
+<line x1="326.7" y1="93.3" x2="326.7" y2="129.3" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="319.7" y="96.7" width="14" height="29.1" rx="1.5" fill="#0f766e"/>
+<line x1="353.3" y1="64.2" x2="353.3" y2="100.2" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="346.3" y="67.7" width="14" height="29.0" rx="1.5" fill="#0f766e"/>
+<line x1="380.0" y1="64.2" x2="380.0" y2="100.2" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="373.0" y="67.7" width="14" height="29.0" rx="1.5" fill="#c4320a"/>
+<line x1="406.7" y1="93.3" x2="406.7" y2="129.3" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="399.7" y="96.7" width="14" height="29.1" rx="1.5" fill="#c4320a"/>
+<line x1="433.3" y1="122.3" x2="433.3" y2="158.3" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="426.3" y="125.8" width="14" height="29.1" rx="1.5" fill="#c4320a"/>
+<line x1="460.0" y1="151.4" x2="460.0" y2="187.4" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="453.0" y="154.9" width="14" height="29.0" rx="1.5" fill="#c4320a"/>
+<line x1="486.7" y1="180.5" x2="486.7" y2="216.4" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="479.7" y="183.9" width="14" height="29.1" rx="1.5" fill="#c4320a"/>
+<line x1="513.3" y1="179.1" x2="513.3" y2="216.4" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="506.3" y="182.5" width="14" height="30.5" rx="1.5" fill="#0f766e"/>
+<line x1="540.0" y1="148.6" x2="540.0" y2="186.0" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="533.0" y="152.1" width="14" height="30.4" rx="1.5" fill="#0f766e"/>
+<line x1="566.7" y1="118.2" x2="566.7" y2="155.5" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="559.7" y="121.6" width="14" height="30.5" rx="1.5" fill="#0f766e"/>
+<line x1="593.3" y1="87.7" x2="593.3" y2="125.1" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="586.3" y="91.2" width="14" height="30.4" rx="1.5" fill="#0f766e"/>
+<line x1="620.0" y1="57.3" x2="620.0" y2="94.7" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="613.0" y="60.8" width="14" height="30.4" rx="1.5" fill="#0f766e"/>
+<text x="736" y="166.5" text-anchor="end" font-size="10" font-weight="700" fill="#92400e" font-family="Inter, Arial, sans-serif">50%</text>
+<text x="36" y="191.2" text-anchor="start" font-size="11" font-weight="700" fill="#92400e" font-family="Inter, Arial, sans-serif">OTE zone</text>
+<text x="36" y="58.2" text-anchor="start" font-size="10" font-weight="700" fill="#0b1220" font-family="Inter, Arial, sans-serif">Range high: target</text>
+<text x="36" y="292.7" text-anchor="start" font-size="10" font-weight="700" fill="#0b1220" font-family="Inter, Arial, sans-serif">Strong low</text>
+<rect x="452.5" y="226.6" width="181.6" height="20" rx="6" fill="#0f766e"/><text x="543.3" y="240.6" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Inter, Arial, sans-serif">Order block inside the OTE</text><text x="740" y="330" text-anchor="end" font-size="10" font-weight="500" fill="#596579" font-family="Inter, Arial, sans-serif">Illustration, not real market data</text></svg>

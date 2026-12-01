@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="1520" height="680" role="img" aria-label="A bullish dealing range split at the 50% line. The upper half is shaded as premium and the lower half as discount. A bullish order block in discount is marked as a buy area; a gap in premium is marked as a zone to skip."><rect width="760" height="340" fill="#ffffff"/><line x1="16" y1="288.2" x2="744" y2="288.2" stroke="#eef1f3"/><line x1="16" y1="268.8" x2="744" y2="268.8" stroke="#eef1f3"/><line x1="16" y1="249.5" x2="744" y2="249.5" stroke="#eef1f3"/><line x1="16" y1="230.1" x2="744" y2="230.1" stroke="#eef1f3"/><line x1="16" y1="210.7" x2="744" y2="210.7" stroke="#eef1f3"/><line x1="16" y1="191.3" x2="744" y2="191.3" stroke="#eef1f3"/><line x1="16" y1="171.9" x2="744" y2="171.9" stroke="#eef1f3"/><line x1="16" y1="152.5" x2="744" y2="152.5" stroke="#eef1f3"/><line x1="16" y1="133.1" x2="744" y2="133.1" stroke="#eef1f3"/><line x1="16" y1="113.7" x2="744" y2="113.7" stroke="#eef1f3"/><line x1="16" y1="94.3" x2="744" y2="94.3" stroke="#eef1f3"/><line x1="16" y1="74.9" x2="744" y2="74.9" stroke="#eef1f3"/><line x1="16" y1="55.5" x2="744" y2="55.5" stroke="#eef1f3"/><rect x="30" y="71.0" width="710" height="100.9" fill="#c4320a" fill-opacity="0.07"/>
+<rect x="30" y="171.9" width="710" height="100.8" fill="#0f766e" fill-opacity="0.07"/>
+<rect x="189.1" y="218.4" width="550.9" height="19.4" fill="#0f766e" fill-opacity="0.25"/>
+<rect x="382.4" y="111.0" width="357.6" height="24.8" fill="#f59e0b" fill-opacity="0.25"/>
+<line x1="30" y1="171.9" x2="740" y2="171.9" stroke="#92400e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="30" y1="71.0" x2="740" y2="71.0" stroke="#0b1220" stroke-width="1.2" stroke-dasharray="6 5"/>
+<line x1="30" y1="272.7" x2="740" y2="272.7" stroke="#0b1220" stroke-width="1.2" stroke-dasharray="6 5"/>
+<line x1="60.0" y1="245.6" x2="60.0" y2="272.7" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="53.0" y="249.5" width="14" height="19.3" rx="1.5" fill="#c4320a"/>
+<line x1="87.6" y1="245.6" x2="87.6" y2="272.7" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="80.6" y="249.5" width="14" height="19.3" rx="1.5" fill="#0f766e"/>
+<line x1="115.2" y1="226.2" x2="115.2" y2="253.3" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="108.2" y="230.1" width="14" height="19.4" rx="1.5" fill="#0f766e"/>
+<line x1="142.9" y1="206.8" x2="142.9" y2="233.9" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="135.9" y="210.7" width="14" height="19.4" rx="1.5" fill="#0f766e"/>
+<line x1="170.5" y1="206.8" x2="170.5" y2="226.2" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="163.5" y="210.7" width="14" height="11.6" rx="1.5" fill="#c4320a"/>
+<line x1="198.1" y1="218.4" x2="198.1" y2="237.8" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="191.1" y="222.3" width="14" height="11.6" rx="1.5" fill="#c4320a"/>
+<line x1="225.7" y1="199.0" x2="225.7" y2="237.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="218.7" y="202.9" width="14" height="31.0" rx="1.5" fill="#0f766e"/>
+<line x1="253.3" y1="168.0" x2="253.3" y2="206.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="246.3" y="171.9" width="14" height="31.0" rx="1.5" fill="#0f766e"/>
+<line x1="281.0" y1="137.0" x2="281.0" y2="175.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="274.0" y="140.8" width="14" height="31.1" rx="1.5" fill="#0f766e"/>
+<line x1="308.6" y1="137.0" x2="308.6" y2="160.2" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="301.6" y="140.8" width="14" height="15.6" rx="1.5" fill="#c4320a"/>
+<line x1="336.2" y1="152.5" x2="336.2" y2="175.8" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="329.2" y="156.4" width="14" height="15.5" rx="1.5" fill="#c4320a"/>
+<line x1="363.8" y1="135.7" x2="363.8" y2="175.8" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="356.8" y="139.6" width="14" height="32.3" rx="1.5" fill="#0f766e"/>
+<line x1="391.4" y1="103.3" x2="391.4" y2="143.4" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="384.4" y="107.2" width="14" height="32.4" rx="1.5" fill="#0f766e"/>
+<line x1="419.0" y1="71.0" x2="419.0" y2="111.1" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="412.0" y="74.9" width="14" height="32.3" rx="1.5" fill="#0f766e"/>
+<line x1="446.7" y1="71.0" x2="446.7" y2="108.3" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="439.7" y="74.9" width="14" height="29.5" rx="1.5" fill="#c4320a"/>
+<line x1="474.3" y1="100.5" x2="474.3" y2="137.7" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="467.3" y="104.4" width="14" height="29.5" rx="1.5" fill="#c4320a"/>
+<line x1="501.9" y1="130.0" x2="501.9" y2="167.2" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="494.9" y="133.9" width="14" height="29.4" rx="1.5" fill="#c4320a"/>
+<line x1="529.5" y1="159.5" x2="529.5" y2="196.7" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="522.5" y="163.3" width="14" height="29.5" rx="1.5" fill="#c4320a"/>
+<line x1="557.1" y1="188.9" x2="557.1" y2="226.2" stroke="#c4320a" stroke-width="1.5"/>
+<rect x="550.1" y="192.8" width="14" height="29.5" rx="1.5" fill="#c4320a"/>
+<line x1="584.8" y1="180.9" x2="584.8" y2="226.2" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="577.8" y="184.8" width="14" height="37.5" rx="1.5" fill="#0f766e"/>
+<line x1="612.4" y1="143.4" x2="612.4" y2="188.7" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="605.4" y="147.3" width="14" height="37.5" rx="1.5" fill="#0f766e"/>
+<line x1="640.0" y1="105.9" x2="640.0" y2="151.2" stroke="#0f766e" stroke-width="1.5"/>
+<rect x="633.0" y="109.8" width="14" height="37.5" rx="1.5" fill="#0f766e"/>
+<text x="36" y="87.0" text-anchor="start" font-size="12" font-weight="700" fill="#c4320a" font-family="Inter, Arial, sans-serif">Premium</text>
+<text x="36" y="189.9" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e" font-family="Inter, Arial, sans-serif">Discount</text>
+<text x="36" y="165.9" text-anchor="start" font-size="10" font-weight="700" fill="#92400e" font-family="Inter, Arial, sans-serif">Equilibrium</text>
+<text x="736" y="251.8" text-anchor="end" font-size="10" font-weight="700" fill="#0f766e" font-family="Inter, Arial, sans-serif">Order block in discount: buy area</text>
+<text x="736" y="105.0" text-anchor="end" font-size="10" font-weight="700" fill="#92400e" font-family="Inter, Arial, sans-serif">Gap in premium: skip</text><text x="740" y="330" text-anchor="end" font-size="10" font-weight="500" fill="#596579" font-family="Inter, Arial, sans-serif">Illustration, not real market data</text></svg>
