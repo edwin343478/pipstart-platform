@@ -28,8 +28,11 @@
   font-weight: 600;
 }
 
+/* Fundamental and Technical Analysis posts use the same column as the About and
+   legal pages (owner request, 2 December 2026): 65rem, with justified paragraphs.
+   Font, weight and spacing are unchanged. */
 .article {
-  max-width: 40rem;
+  max-width: 65rem;
   margin: 0 auto;
   padding: 2.25rem 3.5rem 3rem;
 }
@@ -97,6 +100,7 @@
   color: #111827;
   font-size: 0.90625rem;
   line-height: 1.75;
+  text-align: justify;
 }
 
 .related {
@@ -208,6 +212,7 @@
   color: #111827;
   font-size: 0.90625rem;
   line-height: 1.75;
+  text-align: justify;
 }
 
 .tradeMain .disclosure {
