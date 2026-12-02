@@ -689,7 +689,7 @@ test.describe("approved calendar design", () => {
 });
 
 test.describe("menu integration", () => {
-  test("Calendar follows Analysis and opens as a fresh document", async ({
+  test("Economic Calendar sits first in Resources and opens as a fresh document", async ({
     page,
   }) => {
     await mockWidget(page);
@@ -699,23 +699,32 @@ test.describe("menu integration", () => {
     const navigation = page.getByRole("navigation", {
       name: "Primary navigation",
     });
-    const labels = (await navigation.getByRole("link").allInnerTexts()).map(
-      (label) => label.trim(),
-    );
-    expect(labels.indexOf("Calendar")).toBe(labels.indexOf("Analysis") + 1);
-    expect(labels.slice(0, 9)).toEqual([
-      "Start Here",
-      "Learn Forex",
-      "Learn Crypto",
+    // Owner decision, 2026-12-01: Learn and Resources are menus.
+    const topLevel = (
+      await navigation
+        .locator(":scope > a, :scope > div > button")
+        .allInnerTexts()
+    )
+      .map((label) => label.trim())
+      .filter((label) => label !== "Trading Strategies");
+    expect(topLevel.slice(0, 4)).toEqual([
+      "Learn",
       "Analysis",
-      "Calendar",
+      "Resources",
+      "Brokers",
+    ]);
+    await navigation.getByRole("button", { name: "Resources" }).click();
+    const resourceLinks = await navigation
+      .locator("ul:not([hidden]) a")
+      .allInnerTexts();
+    expect(resourceLinks.map((label) => label.trim())).toEqual([
+      "Economic Calendar",
       "Glossary",
       "Tools",
-      "Brokers",
       "FAQ",
     ]);
     const calendarLink = navigation.getByRole("link", {
-      name: "Calendar",
+      name: "Economic Calendar",
       exact: true,
     });
     await expect(calendarLink).toBeVisible();
@@ -737,6 +746,43 @@ test.describe("menu integration", () => {
     );
   });
 
+  test("menu groups switch without losing the click and Escape restores focus", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const mobile = page.viewportSize()!.width <= 900;
+    const menu = page.getByRole("button", { name: "Menu", exact: true });
+    if (mobile) await menu.click();
+    const navigation = page.getByRole("navigation", {
+      name: "Primary navigation",
+    });
+    const learn = navigation.getByRole("button", {
+      name: "Learn",
+      exact: true,
+    });
+    const resources = navigation.getByRole("button", {
+      name: "Resources",
+      exact: true,
+    });
+    await learn.click();
+    await expect(
+      navigation.getByRole("link", { name: "Learn Forex", exact: true }),
+    ).toBeVisible();
+    await resources.click();
+    await expect(learn).toHaveAttribute("aria-expanded", "false");
+    await expect(
+      navigation.getByRole("link", { name: "Economic Calendar", exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(resources).toHaveAttribute("aria-expanded", "false");
+    await expect(resources).toBeFocused();
+    if (mobile) {
+      await page.keyboard.press("Escape");
+      await expect(menu).toHaveAttribute("aria-expanded", "false");
+      await expect(menu).toBeFocused();
+    }
+  });
+
   test("desktop navigation fits on one row from 901px", async ({ page }) => {
     test.skip(page.viewportSize()!.width < 901, "desktop navigation only");
     for (const width of [901, 1024, 1280, 1440]) {
@@ -744,7 +790,7 @@ test.describe("menu integration", () => {
       await page.goto("/");
       const centres = await page
         .getByRole("navigation", { name: "Primary navigation" })
-        .getByRole("link")
+        .locator(":scope > a, :scope > div > button")
         .evaluateAll((links) =>
           links.map((link) => {
             const box = link.getBoundingClientRect();

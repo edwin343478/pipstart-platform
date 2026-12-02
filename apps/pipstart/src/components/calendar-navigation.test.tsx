@@ -14,12 +14,14 @@ describe("M20 calendar navigation and design data", () => {
   beforeEach(() => {
     navigation.pathname = "/economic-calendar";
   });
-  it("lists Calendar directly after Analysis as a full-page link", () => {
+  it("lists the Economic Calendar first under Resources, after Analysis", () => {
     const markup = renderToStaticMarkup(<PrimaryNavigation />);
     const labels = [...markup.matchAll(/<a [^>]*>([^<]+)/g)].map(
       (match) => match[1],
     );
-    expect(labels.indexOf("Calendar")).toBe(labels.indexOf("Analysis") + 1);
+    expect(labels.indexOf("Economic Calendar")).toBe(
+      labels.indexOf("Analysis") + 1,
+    );
     expect(markup).toContain('href="/economic-calendar"');
   });
 
